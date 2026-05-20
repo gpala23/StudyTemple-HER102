@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HER102 Study Temple | Test 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#120f14;
+      --ink-2:#1a1520;
+      --parchment:#efe0c3;
+      --gold:#b8975a;
+      --rose:#9d6c7f;
+      --plum:#5b435f;
+      --text:#f5eee5;
+      --muted:#c8b5bc;
+      --good:#8ea892;
+      --bad:#bc8a91;
+      --border:rgba(184,151,90,.22);
+      --glass:rgba(22,17,28,.62);
+      --glass-2:rgba(30,22,38,.72);
+      --shadow:0 22px 48px rgba(0,0,0,.34);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:"Cormorant Garamond", Georgia, serif;
+      background:
+        radial-gradient(circle at 15% 14%, rgba(157,108,127,.12), transparent 20%),
+        radial-gradient(circle at 85% 12%, rgba(91,67,95,.18), transparent 22%),
+        radial-gradient(circle at 55% 82%, rgba(184,151,90,.06), transparent 18%),
+        linear-gradient(180deg, #07060a 0%, #0b0810 34%, #120d17 100%);
+      letter-spacing:.01em;
+    }
+    body:before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.016) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px);
+      background-size:46px 46px;
+      opacity:.18;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 88%);
+    }
+    .wrap{max-width:1240px;margin:0 auto;padding:28px 22px 52px}
+    .hero,.card{
+      position:relative;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero{
+      background:
+        radial-gradient(circle at top left, rgba(184,151,90,.12), transparent 24%),
+        radial-gradient(circle at right center, rgba(157,108,127,.16), transparent 24%),
+        linear-gradient(135deg, rgba(19,15,24,.92), rgba(12,9,17,.9));
+      padding:34px;
+      margin-bottom:20px;
+    }
+    .hero:before,.card:before{
+      content:"";
+      position:absolute; inset:7px;
+      border:1px solid rgba(184,151,90,.12);
+      pointer-events:none;
+    }
+    .hero:after{
+      content:"✦";
+      position:absolute; top:16px; right:20px;
+      color:rgba(184,151,90,.62);
+      font-size:1rem;
+    }
+    .hero-divider{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:18px;
+      margin-top:22px;
+      color:rgba(184,151,90,.78);
+      font-family:"Cinzel", serif;
+      letter-spacing:.3em;
+    }
+    .hero-divider:before,.hero-divider:after{
+      content:"";
+      display:block;
+      width:120px;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(184,151,90,.45), transparent);
+    }
+    h1,h2,h3,.tag,.big,.table th{
+      font-family:"Cinzel", serif;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--parchment);
+    }
+    h1,h2,h3{margin:0 0 10px}
+    h1{font-size:clamp(1.9rem,4vw,3rem); line-height:1.08}
+    h2{font-size:1rem}
+    h3{font-size:.9rem;color:#ead3ae}
+    p{margin:0 0 12px;color:var(--muted);font-size:1.1rem}
+    em{font-style:italic;color:#f0dfcf}
+    .subtle{color:#d6c0c6}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:18px;
+    }
+    .card{background:var(--glass);padding:18px}
+    .card.strong{background:var(--glass-2)}
+    .card.soft{background:rgba(25,19,32,.58)}
+    .study-modes-panel{
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:250px;
+    }
+    .study-modes-panel .memory-box{margin-top:auto}
+    .col-3{grid-column:span 3}
+    .col-6{grid-column:span 6}
+    .col-9{grid-column:span 9}
+    .col-12{grid-column:span 12}
+    @media (max-width: 920px){
+      .col-3,.col-6,.col-9,.col-12{grid-column:span 12}
+      .hero{padding:26px}
+    }
+    .toolbar,.row{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      margin:12px 0 4px;
+    }
+    button,select,input{
+      font:inherit;
+      border-radius:0;
+      border:1px solid rgba(184,151,90,.22);
+      font-family:"Cormorant Garamond", serif;
+    }
+    button{
+      position:relative;
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      overflow:hidden;
+      isolation:isolate;
+      padding:13px 18px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:1.06rem;
+      box-shadow:0 10px 18px rgba(0,0,0,.16);
+      transition:color .22s ease, border-color .22s ease, transform .18s ease;
+    }
+    button:before{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:0%;
+      background:#b8975a;
+      z-index:-1;
+      transition:height .22s ease;
+    }
+    button:hover:before{height:100%}
+    button:hover{
+      color:#1b140b;
+      border-color:#b8975a;
+      transform:translateY(-1px);
+    }
+
+    select,input{
+      background:rgba(255,255,255,.035);
+      color:var(--text);
+      padding:12px 14px;
+      font-size:1.04rem;
+      min-height:48px;
+    }
+    select{
+      appearance:none;
+      -webkit-appearance:none;
+      -moz-appearance:none;
+      background:
+        linear-gradient(135deg, rgba(25,18,31,.92), rgba(17,12,22,.96));
+      border:1px solid rgba(184,151,90,.45);
+      color:#f0dfcf;
+      box-shadow:
+        inset 0 0 0 1px rgba(184,151,90,.12),
+        0 10px 22px rgba(0,0,0,.22);
+      padding:12px 48px;
+      min-width:240px;
+      letter-spacing:.04em;
+      text-align:center;
+      text-align-last:center;
+      text-transform:capitalize;
+      background-image:
+        linear-gradient(135deg, rgba(25,18,31,.92), rgba(17,12,22,.96)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23b8975a' d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat:no-repeat,no-repeat;
+      background-position:center center, right 14px center;
+      background-size:auto, 18px;
+      transition:border-color .22s ease, box-shadow .22s ease, transform .18s ease;
+    }
+    select option{
+      text-align:center;
+      background:#16111c;
+      color:#f0dfcf;
+    }
+    select:hover{
+      border-color:rgba(234,211,174,.82);
+      box-shadow:
+        inset 0 0 0 1px rgba(184,151,90,.24),
+        0 0 0 1px rgba(184,151,90,.12),
+        0 0 14px rgba(184,151,90,.18),
+        0 0 28px rgba(157,108,127,.14),
+        0 12px 24px rgba(0,0,0,.26);
+      transform:translateY(-1px);
+    }
+    select:focus{
+      outline:none;
+      border-color:rgba(234,211,174,.9);
+      box-shadow:
+        inset 0 0 0 1px rgba(184,151,90,.22),
+        0 0 0 2px rgba(184,151,90,.16),
+        0 12px 24px rgba(0,0,0,.3);
+    }
+    .selector-card{
+      display:flex;
+      flex-direction:column;
+      min-height:560px;
+    }
+    .selector-card .selector-content{
+      flex:1 1 auto;
+    }
+    .selector-card .selector-bottom{
+      display:flex;
+      justify-content:center;
+      margin-top:18px;
+    }
+    .selector-card .note{
+      margin-bottom:26px;
+    }
+    .row > .ancient-select-wrap{
+      margin-right:22px;
+    }
+    .ancient-select-wrap{
+      position:relative;
+      display:inline-block;
+    }
+    .ancient-select-wrap:before,
+    .ancient-select-wrap:after{
+      content:"✦";
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      color:rgba(184,151,90,.72);
+      font-size:.8rem;
+      pointer-events:none;
+    }
+    .ancient-select-wrap:before{ left:-20px; }
+    .ancient-select-wrap:after{ right:-20px; }
+
+    .stat{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 14px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(184,151,90,.14);
+      margin-top:10px;
+      min-height:70px;
+    }
+    .clickable-stat{cursor:pointer; transition:border-color .22s ease, box-shadow .22s ease, transform .18s ease;}
+    .clickable-stat:hover{border-color:rgba(234,211,174,.5); box-shadow:0 0 14px rgba(184,151,90,.12); transform:translateY(-1px);} 
+    .big{font-size:1.2rem;color:#e7d0a1}
+    .memory-box,.note{
+      background:linear-gradient(135deg, rgba(184,151,90,.08), rgba(157,108,127,.05));
+      border:1px dashed rgba(184,151,90,.28);
+      padding:12px 14px;
+      margin-top:12px;
+      color:#eaded4;
+      font-size:1.02rem;
+    }
+    .note{border-left:3px solid rgba(184,151,90,.7)}
+    .mini{font-size:.92rem;color:var(--muted)}
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(184,151,90,.18);
+      color:#ecd8b6;
+      font-size:.8rem;
+      margin-bottom:10px;
+    }
+    .question{
+      font-size:1.15rem;
+      color:var(--text);
+      margin-bottom:10px;
+      text-align:center;
+    }
+    .flashcard{
+      perspective:1000px;
+      min-height:540px;
+      margin-top:16px;
+      position:relative;
+      overflow:visible;
+    }
+    .flashcard.foggy-marker::before,
+    .flashcard.foggy-marker::after{
+      content:"✧";
+      position:absolute;
+      top:12px;
+      color:#e4c184;
+      font-family:"Cinzel", serif;
+      font-size:1.1rem;
+      text-shadow:0 0 8px rgba(184,151,90,.35);
+      z-index:5;
+      pointer-events:none;
+    }
+    .flashcard.foggy-marker::before{left:14px;}
+    .flashcard.foggy-marker::after{right:14px;}
+    .flash-inner{
+      position:relative;
+      width:100%;
+      min-height:540px;
+      transform-style:preserve-3d;
+      transition:transform .6s ease;
+    }
+    .flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+    .face{
+      position:absolute; inset:0;
+      backface-visibility:hidden;
+      padding:28px 30px;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      border:1px solid rgba(184,151,90,.18);
+      text-align:center;
+      overflow:hidden;
+    }
+    .face.back{
+      justify-content:center;
+      gap:12px;
+      overflow-y:auto;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(184,151,90,.55) rgba(255,255,255,.04);
+    }
+    .face.back .question{
+      width:min(100%, 900px);
+      margin:0 auto;
+      line-height:1.34;
+      font-size:clamp(.98rem, 1.45vw, 1.1rem);
+    }
+    #flashHook{
+      width:min(100%, 900px);
+      margin:0 auto;
+      text-align:left;
+      line-height:1.34;
+      font-size:clamp(.94rem, 1.35vw, 1.02rem);
+    }
+    #flashHook strong{
+      color:#f0dfbf;
+    }
+    @media (max-width: 720px){
+      .flashcard, .flash-inner{min-height:620px;}
+      .face{padding:24px 18px;}
+      .face.back{justify-content:center;}
+      .face.back .question{font-size:.96rem; line-height:1.32;}
+      #flashHook{font-size:.94rem; line-height:1.32;}
+    }
+    .face:before{
+      content:"";
+      position:absolute; inset:7px;
+      border:1px solid rgba(184,151,90,.1);
+      pointer-events:none;
+    }
+    .front{
+      background:
+        radial-gradient(circle at top left, rgba(184,151,90,.08), transparent 24%),
+        linear-gradient(135deg, rgba(27,20,34,.94), rgba(16,12,23,.94));
+    }
+    .back{
+      transform:rotateY(180deg);
+      background:
+        radial-gradient(circle at bottom right, rgba(157,108,127,.08), transparent 22%),
+        linear-gradient(135deg, rgba(23,20,34,.96), rgba(17,13,25,.96));
+    }
+    .answers{display:grid;gap:12px;margin-top:16px}
+    .answer{
+      text-align:left;
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      padding:12px;
+      border-radius:0;
+      border:1px solid rgba(184,151,90,.14);
+      font-size:1.02rem;
+      position:relative;
+      overflow:visible;
+      isolation:isolate;
+      transition:opacity .22s ease, filter .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .answers .answer:hover:before{height:0 !important;}
+    .answers .answer:hover{
+      color:var(--text);
+      transform:none;
+      border-color:rgba(184,151,90,.28);
+      box-shadow:0 0 0 1px rgba(184,151,90,.08) inset;
+    }
+    .answer.correct{
+      outline:1px solid rgba(255,241,196,.44);
+      border-color:rgba(255,241,196,.62);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255,241,196,.10), transparent 28%),
+        linear-gradient(135deg, rgba(255,248,230,.065), rgba(184,151,90,.055), rgba(157,108,127,.055));
+      box-shadow:
+        0 0 0 1px rgba(255,241,196,.12) inset,
+        0 0 16px rgba(255,241,196,.12),
+        0 0 28px rgba(184,151,90,.09);
+      animation:smoothCorrectGlow 1.15s ease-out;
+      overflow:hidden;
+    }
+
+    .answer.correct::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      background:linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255,241,196,.07) 30%,
+        rgba(255,255,255,.18) 48%,
+        rgba(255,241,196,.08) 62%,
+        transparent 100%
+      );
+      transform:translateX(-105%);
+      animation:smoothCorrectSweep 1.25s ease-out;
+      mix-blend-mode:screen;
+    }
+
+    .answer.correct::after{
+      content:"✦";
+      position:absolute;
+      top:10px;
+      right:14px;
+      color:rgba(255,241,196,.92);
+      font-size:.82rem;
+      line-height:1;
+      pointer-events:none;
+      z-index:2;
+      opacity:0;
+      text-shadow:
+        0 0 6px rgba(255,241,196,.5),
+        0 0 14px rgba(184,151,90,.24);
+      animation:smoothCorrectSparkle 1.25s ease-out;
+    }
+
+    .answer.correct .sparkle-cluster{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:3;
+      opacity:1;
+    }
+
+    .answer.correct .sparkle-cluster span{
+      position:absolute;
+      color:rgba(255,241,196,.92);
+      text-shadow:
+        0 0 6px rgba(255,241,196,.55),
+        0 0 14px rgba(184,151,90,.28);
+      opacity:0;
+      animation:sparkleTwinkle 1.8s ease-out forwards;
+    }
+
+    .answer.correct .sparkle-cluster span:nth-child(1){
+      top:12%;
+      left:10%;
+      font-size:.62rem;
+      animation-delay:.05s;
+    }
+
+    .answer.correct .sparkle-cluster span:nth-child(2){
+      top:18%;
+      right:16%;
+      font-size:.78rem;
+      animation-delay:.18s;
+    }
+
+    .answer.correct .sparkle-cluster span:nth-child(3){
+      bottom:16%;
+      left:22%;
+      font-size:.7rem;
+      animation-delay:.28s;
+    }
+
+    .answer.correct .sparkle-cluster span:nth-child(4){
+      bottom:12%;
+      right:14%;
+      font-size:.62rem;
+      animation-delay:.42s;
+    }
+
+    .answer.correct .sparkle-cluster span:nth-child(5){
+      top:48%;
+      left:50%;
+      font-size:.82rem;
+      animation-delay:.16s;
+    }
+
+    @keyframes smoothCorrectGlow{
+      0%{filter:brightness(.96); transform:scale(.995);}
+      42%{filter:brightness(1.06); transform:scale(1.006);}
+      100%{filter:brightness(1); transform:scale(1);}
+    }
+
+    @keyframes smoothCorrectSweep{
+      0%{transform:translateX(-105%); opacity:0;}
+      22%{opacity:1;}
+      100%{transform:translateX(105%); opacity:0;}
+    }
+
+    @keyframes smoothCorrectSparkle{
+      0%{opacity:0; transform:translateY(3px) scale(.9);}
+      35%{opacity:1; transform:translateY(0) scale(1);}
+      100%{opacity:0; transform:translateY(-4px) scale(1.04);}
+    }
+
+    @keyframes sparkleTwinkle{
+      0%{
+        opacity:0;
+        transform:scale(.4) translateY(6px);
+      }
+      22%{
+        opacity:1;
+        transform:scale(1) translateY(0);
+      }
+      65%{
+        opacity:.9;
+      }
+      100%{
+        opacity:0;
+        transform:scale(1.15) translateY(-6px);
+      }
+    }
+    .answer.correct .spell-tail, .answer .spell-tail{display:none;}
+.answer.incorrect{outline:2px solid rgba(183,123,133,.78)}
+    .answer.dimmed{
+      opacity:.5;
+      filter:saturate(.78) brightness(.88);
+    }
+    @keyframes edgeSpell {
+      0% { transform:rotate(0deg) scale(.985); opacity:0; }
+      18% { opacity:1; }
+      68% { transform:rotate(135deg) scale(1); opacity:.95; }
+      100% { transform:rotate(255deg) scale(1.005); opacity:.42; }
+    }
+    @keyframes innerBlessing {
+      0% { opacity:0; }
+      24% { opacity:.55; }
+      100% { opacity:0; }
+    }
+
+    .sparkle-reveal{
+      position:relative;
+      overflow:hidden;
+      padding-top:20px; /* protects text from sigils */
+      border:1px solid rgba(255,241,196,.38) !important;
+      background:
+        linear-gradient(135deg, rgba(255,248,230,.09), rgba(184,151,90,.08)),
+        rgba(255,255,255,.03) !important;
+      box-shadow:
+        0 0 18px rgba(255,241,196,.12),
+        0 0 32px rgba(212,175,55,.10),
+        inset 0 0 0 1px rgba(255,241,196,.08);
+      animation:sparklePulse 1.6s ease;
+      isolation:isolate;
+    }
+
+    .sparkle-reveal::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255,255,255,.04) 25%,
+        rgba(255,241,196,.28) 45%,
+        rgba(255,255,255,.06) 60%,
+        transparent 100%
+      );
+      transform:translateX(-120%);
+      animation:sparkleSweep 1.4s ease;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      z-index:0;
+    }
+
+    .sparkle-reveal::after{
+      content:"✦ ✧ ✦";
+      position:absolute;
+      top:10px;
+      right:16px;
+
+      display:flex;
+      align-items:center;
+      gap:.28em;
+
+      color:rgba(255,241,196,.92);
+      font-size:.72rem;
+      line-height:1;
+
+      pointer-events:none;
+      user-select:none;
+
+      text-shadow:
+        0 0 8px rgba(255,241,196,.55),
+        0 0 18px rgba(212,175,55,.28);
+
+      opacity:.95;
+
+      z-index:0; /* keeps it behind content */
+    }
+
+    .sparkle-reveal > *,
+    .sparkle-reveal-content{
+      position:relative;
+      z-index:1;
+    }
+
+    @keyframes sparkleSweep{
+      0%{transform:translateX(-120%); opacity:0;}
+      20%{opacity:1;}
+      100%{transform:translateX(120%); opacity:0;}
+    }
+
+    @keyframes sparklePulse{
+      0%{
+        transform:scale(.985);
+        filter:brightness(.92);
+      }
+      45%{
+        transform:scale(1.01);
+        filter:brightness(1.08);
+      }
+      100%{
+        transform:scale(1);
+        filter:brightness(1);
+      }
+    }
+    .hidden{display:none}
+    .meter{
+      width:100%; height:12px; overflow:hidden;
+      background:#120d18; border:1px solid rgba(184,151,90,.14);
+    }
+    .meter > span{
+      display:block; height:100%; width:0%;
+      background:linear-gradient(90deg, var(--gold), var(--rose), var(--plum));
+      transition:width .35s ease;
+    }
+    .table{
+      width:100%; border-collapse:collapse; margin-top:12px; font-size:1rem;
+    }
+    .table th,.table td{
+      border-bottom:1px solid rgba(184,151,90,.11);
+      padding:10px; text-align:left; vertical-align:top;
+    }
+    .divider{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(184,151,90,.26), transparent);
+      margin:16px 0;
+    }
+
+    .golden-ticket{
+      position:relative;
+      padding:26px 24px;
+      text-align:center;
+      background:
+        radial-gradient(circle at top left, rgba(184,151,90,.14), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(157,108,127,.10), transparent 26%),
+        linear-gradient(135deg, rgba(34,25,14,.95), rgba(24,18,28,.94));
+      border:1px solid rgba(231,208,161,.38);
+      box-shadow:0 0 0 1px rgba(184,151,90,.16) inset, 0 18px 40px rgba(0,0,0,.28);
+      margin-top:14px;
+      overflow:hidden;
+    }
+    .golden-ticket:before{
+      content:"";
+      position:absolute; inset:9px;
+      border:1px solid rgba(231,208,161,.18);
+      pointer-events:none;
+    }
+    .golden-ticket .ticket-tag{
+      display:inline-block;
+      margin-bottom:12px;
+      padding:6px 12px;
+      border:1px solid rgba(231,208,161,.22);
+      color:#f0dfbf;
+      font-family:"Cinzel", serif;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      background:rgba(255,255,255,.03);
+      font-size:.78rem;
+    }
+    .golden-ticket h3{
+      margin:0 0 10px;
+      font-size:1.15rem;
+      color:#f0dfbf;
+    }
+    .golden-ticket p{
+      margin:0 auto 10px;
+      max-width:700px;
+      color:#dbcac5;
+    }
+    .ticket-score{
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin:14px 0 16px;
+    }
+    .ticket-pill{
+      min-width:160px;
+      padding:12px 14px;
+      border:1px solid rgba(231,208,161,.2);
+      background:rgba(255,255,255,.035);
+    }
+    .ticket-pill strong{display:block; font-family:"Cinzel", serif; letter-spacing:.1em; color:#f0dfbf; font-size:.82rem; text-transform:uppercase; margin-bottom:4px;}
+
+    .footer{
+      margin-top:24px;
+      text-align:center;
+      color:var(--muted);
+      padding:20px;
+      font-style:italic;
+    }
+    .moon{font-size:1rem; color:#efdcb2; margin-right:8px}
+    .prompt-input{
+      width:100%;
+      padding:12px;
+      border:1px solid rgba(184,151,90,.18);
+      background:rgba(255,255,255,.035);
+      color:var(--text);
+      font-size:1.06rem;
+    }
+    .missed-item{
+      position:relative;
+      padding-right:38px;
+    }
+    .star-mark{
+      position:absolute;
+      top:12px;
+      right:14px;
+      color:#e4c184;
+      font-family:"Cinzel", serif;
+      font-size:1rem;
+    }
+    .star-mark.left{
+      left:14px;
+      right:auto;
+    }
+    #missedList .question, #missedList h3, #missedList .toolbar, #missedList .memory-box{
+      text-align:center;
+      justify-content:center;
+    }
+
+    .temple-title {
+      position: relative;
+      color: #e7d0a1;
+      letter-spacing: 0.25em;
+      text-shadow:
+        0 0 6px rgba(212,175,55,0.45),
+        0 0 14px rgba(184,151,90,0.35);
+      animation: sigilGlow 4s ease-in-out infinite;
+      overflow: hidden;
+    }
+    @keyframes sigilGlow {
+      0% {
+        text-shadow:
+          0 0 4px rgba(212,175,55,0.25),
+          0 0 8px rgba(184,151,90,0.2);
+      }
+      50% {
+        text-shadow:
+          0 0 12px rgba(212,175,55,0.7),
+          0 0 22px rgba(184,151,90,0.5);
+      }
+      100% {
+        text-shadow:
+          0 0 4px rgba(212,175,55,0.25),
+          0 0 8px rgba(184,151,90,0.2);
+      }
+    }
+    .temple-title::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmerPass 6s infinite;
+    }
+    @keyframes shimmerPass {
+      0% { left: -40%; }
+      100% { left: 120%; }
+    }
+    .correct-aurora {
+      position: relative;
+      overflow: hidden;
+      animation: auroraSettle 0.95s ease;
+    }
+    .correct-aurora::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(115deg, transparent 0%, rgba(212,175,55,.08) 34%, rgba(255,244,214,.12) 50%, rgba(184,151,90,.08) 66%, transparent 100%);
+      opacity: 0;
+      transform: translateX(-18%);
+      animation: auroraSweep 0.95s ease;
+      mix-blend-mode: screen;
+    }
+    @keyframes auroraSettle {
+      0% { box-shadow: 0 0 0 rgba(212,175,55,0); filter: brightness(1); }
+      45% { box-shadow: 0 0 12px rgba(212,175,55,.14), 0 0 22px rgba(184,151,90,.10), inset 0 0 0 1px rgba(255,244,214,.18); filter: brightness(1.03); }
+      100% { box-shadow: 0 0 0 rgba(212,175,55,0); filter: brightness(1); }
+    }
+    @keyframes auroraSweep {
+      0% { opacity: 0; transform: translateX(-18%); }
+      38% { opacity: .9; }
+      100% { opacity: 0; transform: translateX(18%); }
+    }
+    .channel-activate {
+      animation: channelActivate 0.55s ease;
+    }
+    @keyframes channelActivate {
+      0% { opacity: 0.55; transform: translateY(8px) scale(0.995); filter: brightness(0.95); }
+      60% { opacity: 1; transform: translateY(0) scale(1.01); filter: brightness(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+    }
+    .channel-activate::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 0%, rgba(212,175,55,0.06) 35%, rgba(255,245,220,0.10) 50%, rgba(212,175,55,0.06) 65%, transparent 100%);
+      animation: activationSweep 0.65s ease;
+    }
+    @keyframes activationSweep {
+      0% { transform: translateX(-30%); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateX(30%); opacity: 0; }
+    }
+    #flashcards, #quiz, #teacherLogicPanel, #memoryLanternsPanel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sacred-cycle-overlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+      opacity:0;
+      z-index:9999;
+      background:radial-gradient(circle at center, rgba(184,151,90,.16), rgba(7,6,10,.18) 35%, rgba(7,6,10,0) 70%);
+      transition:opacity .45s ease;
+    }
+    .sacred-cycle-overlay.show{opacity:1;}
+    .sacred-cycle-burst{
+      position:relative;
+      min-width:min(92vw, 760px);
+      padding:34px 26px;
+      text-align:center;
+      border:1px solid rgba(231,208,161,.42);
+      background:
+        radial-gradient(circle at top left, rgba(184,151,90,.18), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(157,108,127,.16), transparent 24%),
+        linear-gradient(135deg, rgba(34,25,14,.96), rgba(24,18,28,.96));
+      box-shadow:0 0 0 1px rgba(184,151,90,.18) inset, 0 24px 64px rgba(0,0,0,.42), 0 0 40px rgba(184,151,90,.14);
+      transform:scale(.92) translateY(16px);
+      transition:transform .45s ease, opacity .45s ease;
+      overflow:hidden;
+    }
+    .sacred-cycle-overlay.show .sacred-cycle-burst{transform:scale(1) translateY(0);}
+    .sacred-cycle-burst:before,
+    .sacred-cycle-burst:after{
+      content:"✦";
+      position:absolute;
+      top:18px;
+      color:rgba(255,241,196,.95);
+      font-size:1.05rem;
+      text-shadow:0 0 8px rgba(255,241,196,.4), 0 0 18px rgba(212,175,55,.22);
+      animation:sacredDrift 2.6s ease-in-out infinite;
+    }
+    .sacred-cycle-burst:before{left:20px;}
+    .sacred-cycle-burst:after{right:20px; animation-delay:.35s;}
+    .sacred-cycle-kicker{
+      display:inline-block;
+      padding:6px 12px;
+      border:1px solid rgba(231,208,161,.24);
+      color:#f0dfbf;
+      font-family:"Cinzel", serif;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      background:rgba(255,255,255,.03);
+      font-size:.74rem;
+      margin-bottom:12px;
+    }
+    .sacred-cycle-title{
+      font-family:"Cinzel", serif;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:#f3e3c2;
+      font-size:clamp(1rem, 2vw, 1.28rem);
+      margin:0 0 10px;
+    }
+    .sacred-cycle-text{max-width:620px; margin:0 auto; color:#eaded4; font-size:1.06rem;}
+    .mastered-glow{animation:masteredGlow 1.25s ease;}
+    @keyframes masteredGlow{
+      0%{box-shadow:0 0 0 rgba(212,175,55,0); transform:scale(1);}
+      35%{box-shadow:0 0 22px rgba(212,175,55,.28), 0 0 42px rgba(184,151,90,.18); transform:scale(1.01);}
+      100%{box-shadow:0 0 0 rgba(212,175,55,0); transform:scale(1);}
+    }
+    @keyframes sacredDrift{
+      0%,100%{transform:translateY(0) scale(1); opacity:.82;}
+      50%{transform:translateY(-6px) scale(1.08); opacity:1;}
+    }
+
+
+    .flash-memory-grid{
+      width:100%;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:10px;
+      text-align:left;
+    }
+    .flash-memory-cell{
+      border:1px solid rgba(184,151,90,.16);
+      background:rgba(255,255,255,.026);
+      padding:10px 11px;
+      min-height:64px;
+    }
+    .flash-memory-cell strong{
+      display:block;
+      color:#f0dfbf;
+      font-family:"Cinzel", serif;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.72rem;
+      margin-bottom:4px;
+    }
+    @media (max-width: 720px){
+      .flash-memory-grid{grid-template-columns:1fr;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag temple-title">✦ Midnight Materia · HER 102 ✦</div>
+      <h1>Chinese Herbs & Formulas | Study Temple</h1>
+      <p class="subtle">A disciplined, dark feminine apothecary study altar for pattern memory, formula differentiation, and fast exam recall.</p>
+      <div class="hero-divider" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card strong col-9 study-modes-panel">
+        <div>
+          <h2><span class="moon">☾</span>Study Modes</h2>
+          <p>Choose the ritual you want to enter.</p>
+          <div class="toolbar">
+            <button onclick="selectMode('flashcards')">✦ Flashcards</button>
+            <button onclick="selectMode('quiz')">✦ Quiz</button>
+            <button onclick="selectMode('sorting')">✦ Pattern Sort</button>
+            <button onclick="selectMode('maps')">✦ Concept Maps</button>
+            <button onclick="selectMode('missed')">✦ Missed Rehab</button>
+          </div>
+        </div>
+        <div class="memory-box">
+          <strong>Best sequence:</strong>
+          <div class="mini">Flashcards → Quiz Chamber → Missed Rehab → Pattern Sort → Clinical Pearls → Memory Lanterns</div>
+        </div>
+      </section>
+
+      <section class="card soft col-3">
+        <h2><span class="moon">✦</span>Your Progress</h2>
+        <p class="mini">Saved in your browser on this device.</p>
+        <div class="stat clickable-stat" id="cardsStat" onclick="resetFlashProgress()" title="Reset sealed card count for this deck"><span>Cards</span><span id="cardsSeen" class="big">0 | 0</span></div>
+        <div class="stat"><span>Quiz</span><span id="quizAccuracy" class="big">0%</span></div>
+        <div class="stat"><span>Rehab</span><span id="rehabScore" class="big">0%</span></div>
+      </section>
+
+      <section id="flashcards" class="card strong col-12 tab">
+        <h2>Flashcards</h2>
+        <p><em>Say the herb | formula, pattern, and Golden Clue out loud before flipping.</em></p>
+        <div class="row">
+          <div class="ancient-select-wrap"><select id="flashDeck" onchange="shuffleCurrentFlashDeck()">
+            <option value="all">All Decks</option>
+            <option value="test1_harmonizing_summer_heat">Test 1 - Harmonizing & Dispel Summer-Heat Formulas</option>
+          </select></div>
+          <button onclick="flipCard()">Flip</button>
+          <button onclick="prevFlashcard()">Previous</button>
+          <button onclick="nextFlashcard()">Next</button>
+        </div>
+
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+          <div class="flash-inner">
+            <div class="face front">
+              <span class="tag" id="flashTag">Deck</span>
+              <div class="question" id="flashFront"></div>
+              <div class="mini"><em>Pause. Answer out loud first.</em></div>
+            </div>
+            <div class="face back">
+              <span class="tag">Revelation</span>
+              <div class="question" id="flashBack"></div>
+              <div class="memory-box" id="flashHook"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" id="flashActionToolbar">
+          <button onclick="markFlashSealed()">Sealed</button>
+          <button onclick="markFlashFoggy()">Still Foggy</button>
+        </div>
+      </section>
+
+      <section id="quiz" class="card col-12 tab hidden">
+        <h2>Quiz Chamber</h2>
+        <p><em>Choose a deck or use Mixed Set to test whether the knowledge is truly sealed.</em></p>
+        <div class="row">
+          <div class="ancient-select-wrap"><select id="quizDeck">
+            <option value="mixed">Mixed Set</option>
+            <option value="missedOnly">Missed Questions Only</option>
+            <option value="test1_harmonizing_summer_heat">Test 1 - Harmonizing & Dispel Summer-Heat Formulas</option>
+          </select></div>
+          <button onclick="startQuiz()">Begin</button>
+        </div>
+        <div id="quizBox" class="hidden">
+          <div class="stat"><span>Question <span id="quizNum">1</span></span><span id="quizScoreText">0 correct</span></div>
+          <div class="meter"><span id="quizMeter"></span></div>
+          <div class="question" id="quizQuestion" style="margin-top:14px;"></div>
+          <div class="answers" id="quizAnswers"></div>
+          <div id="quizExplain" class="memory-box hidden" style="margin-top:12px;"></div>
+          <div class="toolbar">
+            <button onclick="nextQuizQuestion()">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sorting" class="card strong col-12 tab hidden">
+        <h2>Pattern Sorting</h2>
+        <p><em>Type the answer from memory. Then reveal and compare.</em></p>
+        <div id="sortArea"></div>
+        <div class="toolbar">
+          <button onclick="newSortCase()">Draw new case</button>
+          <button onclick="revealSortAnswer()">Reveal</button>
+        </div>
+        <div id="sortReveal" class="memory-box hidden"></div>
+      </section>
+
+      <section id="maps" class="card col-12 tab hidden">
+        <h2>Concept Maps</h2>
+        <h3>Formula Family Map</h3>
+        <table class="table">
+          <tr><th>Family</th><th>Main Pattern</th><th>Formula Shortcut</th></tr>
+          <tr><td>Shaoyang</td><td>Pivot stuck between exterior and interior</td><td>Xiao Chai Hu Tang; add Long Gu + Mu Li when fright/Shen signs appear.</td></tr>
+          <tr><td>Liver/Spleen</td><td>Constraint attacking digestion, Blood, or Spleen</td><td>Si Ni San = Qi stuck; Xiao Yao San = move + nourish + strengthen; Jia Wei = add heat clearing.</td></tr>
+          <tr><td>Xie Xin Tang family</td><td>Hot/cold mix with middle burner clumping</td><td>Ban Xia = hot above/cold below; Gan Cao = more Hu Huo/Shen; Sheng Jiang = more sloshing fluids.</td></tr>
+          <tr><td>Summer-Heat</td><td>Heat plus dampness with fluid pathway issue</td><td>Xiang Ru San = no sweat; Liu Yi San = sweating and urine exit.</td></tr>
+        </table>
+
+        <div class="divider"></div>
+
+        <h3>High-Yield Differentiation Map</h3>
+        <table class="table">
+          <tr><th>Trap</th><th>Do Not Confuse</th><th>Clean Test Move</th></tr>
+          <tr><td>Si Ni San vs Si Ni Tang</td><td>Both can show cold limbs.</td><td>Ask: Qi stuck or Yang collapse?</td></tr>
+          <tr><td>Xiao Yao San vs Jia Wei Xiao Yao San</td><td>Both regulate Liver/Spleen and menstruation.</td><td>Heat/irritability/PMS heat makes it Jia Wei.</td></tr>
+          <tr><td>Ban Xia vs Sheng Jiang Xie Xin Tang</td><td>Both have hot/cold middle disharmony.</td><td>Sloshing and extra borborygmus makes it Sheng Jiang.</td></tr>
+          <tr><td>Xiang Ru San vs Liu Yi San</td><td>Both are summer formulas.</td><td>No sweat = Xiang Ru San; sweating = Liu Yi San.</td></tr>
+        </table>
+      </section>
+
+      <section id="missed" class="card col-12 tab hidden">
+        <h2>Missed Question Rehab</h2>
+        <p><em>These are the questions you missed earlier or the ones most worth rehabbing.</em></p>
+        <div id="missedList"></div>
+      </section>
+
+      <section class="card col-6 selector-card" id="teacherLogicPanel">
+        <div class="selector-content">
+          <h2>✧ Clinical Pearls</h2>
+          <div class="note">
+            Use this section for board-style pattern recognition, differential logic, teacher traps, and high-yield formula reasoning.
+          </div>
+          <div id="teacherLogicContent">
+            <h3>Most Important Board-Exam Triggers</h3>
+            <table class="table">
+              <tr><th>Seeing this...</th><th>Think this...</th></tr>
+              <tr><td>Shaoyang clue cluster</td><td>Alternating fever & chills + bitter taste + nausea/vomiting + wiry pulse = Xiao Chai Hu Tang.</td></tr>
+              <tr><td>Cold limbs trap</td><td>Si Ni San = Qi constraint; Si Ni Tang = true Yang collapse.</td></tr>
+              <tr><td>Xiao Yao heat signs</td><td>Heat, irritability, or PMS heat = Jia Wei Xiao Yao San.</td></tr>
+              <tr><td>Xie Xin Tang family</td><td>Hot above + cold below + focal epigastric fullness = Ban Xia Xie Xin Tang.</td></tr>
+              <tr><td>Summer-Heat exit route</td><td>No sweating = Xiang Ru San; sweating = Liu Yi San.</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="selector-bottom">
+          <div class="ancient-select-wrap">
+            <select id="teacherLogicSelect" onchange="renderTeacherLogic()">
+              <option value="most_important" selected>Most Important</option>
+              <option value="test1_harmonizing_summer_heat">Test 1 - Harmonizing & Dispel Summer-Heat Formulas</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card col-6 selector-card" id="memoryLanternsPanel">
+        <div class="selector-content">
+          <h2>✧ Memory Lanterns</h2>
+          <div class="note">
+            Use these vivid recall anchors to separate look-alike formulas, strengthen pattern recognition, and preserve high-yield board triggers.
+          </div>
+          <div id="memoryLanternContent">
+            <h3>Most Important Board-Exam Triggers</h3>
+            <table class="table">
+              <tr><th>Seeing this...</th><th>Think this...</th></tr>
+              <tr><td>Shaoyang</td><td>A door hinge stuck between outside and inside.</td></tr>
+              <tr><td>Si Ni San vs Si Ni Tang</td><td>Traffic stuck vs fire dying.</td></tr>
+              <tr><td>Xiao Yao vs Jia Wei</td><td>The free wanderer gets hot: add Mu Dan Pi + Zhi Zi.</td></tr>
+              <tr><td>Xie Xin Tang</td><td>Hot upstairs, cold downstairs, traffic jam in the kitchen.</td></tr>
+              <tr><td>Summer-Heat formulas</td><td>No sweat = skin gate; sweating = urine river.</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="selector-bottom">
+          <div class="ancient-select-wrap">
+            <select id="memoryLanternSelect" onchange="renderMemoryLanterns()">
+              <option value="most_important" selected>Most Important</option>
+              <option value="test1_harmonizing_summer_heat">Test 1 - Harmonizing & Dispel Summer-Heat Formulas</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card col-12">
+        <h2>Source Note</h2>
+        <p>This temple is being constructed as a cumulative long-term board exam weapon:<br>fast recall • clinical logic • pattern recognition • differential mastery • exam confidence.</p>
+      </section>
+    </div>
+
+    <div class="footer">Trace the pattern, hear the Golden Clue, and let the formula become inevitable.</div>
+  </div>
+
+  <div id="sacredCycleOverlay" class="sacred-cycle-overlay" aria-hidden="true">
+    <div class="sacred-cycle-burst">
+      <div class="sacred-cycle-kicker">✦ Mastery Sealed ✦</div>
+      <h3 id="sacredCycleTitle" class="sacred-cycle-title">✦ Sacred Cycle Complete ✦</h3>
+      <p id="sacredCycleText" class="sacred-cycle-text">A full study cycle has been sealed.</p>
+    </div>
+  </div>
+
+  <script>
+    /*
+      ========================================
+      HOW TO USE THIS TEMPLATE
+      ========================================
+
+      1. Change the title, subtitle, and deck names in the HTML if you want.
+      2. Replace the sample data arrays and objects below with your real class material.
+      3. Keep the structure and logic unless you want custom behaviors.
+      4. Best places to edit: flashcards, quizBank, sortCasesBase, missedQuestionBank, teacherLogicData, memoryLanternData.
+    */
+
+    const flashcards = [
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does a harmonizing formula do?",
+    "back": "<strong>It fixes dysregulation between systems rather than simply attacking one excess or tonifying one deficiency.</strong><br><br>Harmonizing formulas restore the pivot, regulate Qi movement, harmonize organ relationships, or correct mixed hot/cold patterns.",
+    "hook": "<strong>Golden Clue: </strong> Harmonizing = the body is stuck between two states or two systems are fighting."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the core “test phrase” for Shaoyang?",
+    "back": "<strong>Half exterior, half interior / pivot disorder.</strong><br><br>The pathogen is not fully exterior and not fully interior. It is lodged in the Shaoyang pivot.",
+    "hook": "<strong>Golden Clue: </strong> Shaoyang = hinge, pivot, stuck doorway."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Is Shaoyang simply Taiyang plus Yangming?",
+    "back": "<strong>No.</strong><br><br>Shaoyang is its own pivot stage. It is not just a combination of Taiyang and Yangming symptoms.",
+    "hook": "<strong>Golden Clue: </strong> Your teacher emphasized this: Shaoyang is stuck in the pivot, not two stages mashed together."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does alternating fever and chills usually point to?",
+    "back": "<strong>Xiao Chai Hu Tang / Shaoyang disorder.</strong><br><br>The pathogen is oscillating at the pivot, so the body alternates between outward and inward struggle.",
+    "hook": "<strong>Golden Clue: </strong> Alternating fever and chills = Xiao Chai Hu Tang until proven otherwise."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does “Pi syndrome” mean in this test set?",
+    "back": "<strong>Focal epigastric fullness or glomus caused by disrupted ascending/descending in the middle.</strong><br><br>It often appears in the Xie Xin Tang family with mixed hot and cold patterns.",
+    "hook": "<strong>Golden Clue: </strong> Pi = middle burner traffic jam."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the biggest difference between Xiang Ru San and Liu Yi San?",
+    "back": "<strong>Xiang Ru San has no sweating and releases the exterior. Liu Yi San has sweating and vents through urination.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Xiang Ru San = sweat it out. Liu Yi San = pee it out."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Xiao Chai Hu Tang’s main action?",
+    "back": "<strong>Harmonizes and releases Shaoyang.</strong><br><br>It opens the pivot, clears constrained heat, redirects rebellious Stomach Qi, and supports the middle.",
+    "hook": "<strong>Golden Clue: </strong> Xiao Chai Hu Tang = the Shaoyang pivot formula."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the key indications of Xiao Chai Hu Tang?",
+    "back": "<strong>Alternating fever and chills, bitter taste in the mouth, nausea/vomiting, dry throat, irritability, fullness in the chest/hypochondrium, and wiry pulse.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Bitter + alternating + nausea + wiry = Shaoyang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Xiao Chai Hu Tang include Chai Hu?",
+    "back": "<strong>Chai Hu releases Shaoyang and moves constrained Liver/Gallbladder Qi.</strong><br><br>It opens the stuck pivot.",
+    "hook": "<strong>Golden Clue: </strong> Chai Hu opens the hinge."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Xiao Chai Hu Tang include Huang Qin?",
+    "back": "<strong>Huang Qin clears heat from the Shaoyang and drains constrained heat.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Chai Hu opens; Huang Qin clears."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Xiao Chai Hu Tang include Ban Xia and Sheng Jiang?",
+    "back": "<strong>They harmonize the Stomach, transform phlegm, and redirect rebellious Qi downward to stop nausea and vomiting.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Ban Xia + Sheng Jiang = nausea/vomiting repair team."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Xiao Chai Hu Tang include Ren Shen, Da Zao, and Gan Cao?",
+    "back": "<strong>They support the middle Qi and protect the Spleen/Stomach.</strong><br><br>This prevents the pathogen and the treatment from damaging the middle.",
+    "hook": "<strong>Golden Clue: </strong> Harmonize Shaoyang without sacrificing the Spleen/Stomach."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Chai Hu Jia Long Gu Mu Li Tang a modification of?",
+    "back": "<strong>Xiao Chai Hu Tang.</strong><br><br>It adds anchoring and Shen-calming support for fright, palpitations, agitation, and emotional shock.",
+    "hook": "<strong>Golden Clue: </strong> Xiao Chai Hu Tang + fright/shock = Chai Hu Jia Long Gu Mu Li Tang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does Chai Hu Jia Long Gu Mu Li Tang do?",
+    "back": "<strong>Harmonizes Shaoyang, anchors Yang, calms the Shen, and treats fright palpitations or Heart shock.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Pivot disorder reaches the Shen."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why are Long Gu and Mu Li important in Chai Hu Jia Long Gu Mu Li Tang?",
+    "back": "<strong>They anchor, settle, and calm the Shen.</strong><br><br>Long Gu is especially associated with fright; Mu Li anchors floating Yang and calms.",
+    "hook": "<strong>Golden Clue: </strong> Bones and shells anchor what is floating and frightened."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Si Ni San’s primary pattern?",
+    "back": "<strong>Liver Qi constraint overacting on the Spleen.</strong><br><br>The cold extremities are from constrained Qi failing to reach the limbs, not true Yang collapse.",
+    "hook": "<strong>Golden Clue: </strong> Si Ni San = Qi stuck, not Yang dying."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the four herbs in Si Ni San?",
+    "back": "<strong>Chai Hu, Bai Shao, Zhi Shi, and Gan Cao.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Chai Hu moves, Bai Shao softens, Zhi Shi breaks, Gan Cao harmonizes."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is a modern clinical use your teacher emphasized for Si Ni San?",
+    "back": "<strong>Digestive use, especially irritable bowel / IBS-type patterns.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Stress digestion + Qi constraint = Si Ni San."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the main difference between Si Ni San and Si Ni Tang?",
+    "back": "<strong>Si Ni San treats Qi constraint. Si Ni Tang treats true Yang collapse.</strong>",
+    "hook": "<strong>Golden Clue: </strong> San = stuck. Tang = collapse."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the key herbs in Si Ni Tang?",
+    "back": "<strong>Fu Zi, Gan Jiang, and Gan Cao.</strong><br><br>It rescues devastated Yang and warms the interior.",
+    "hook": "<strong>Golden Clue: </strong> Fu Zi + Gan Jiang = rescue the fire."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Xiao Yao San a modification of?",
+    "back": "<strong>Si Ni San with Blood tonification and Spleen strengthening added.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Xiao Yao San = Si Ni San made softer, more nourishing, more Spleen-supportive."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Which Xiao Yao San herbs tonify Blood?",
+    "back": "<strong>Dang Gui and Bai Shao.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Dang Gui + Bai Shao = nourish Blood and soften Liver."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Which Xiao Yao San herbs strengthen the Spleen and transform fluids?",
+    "back": "<strong>Bai Zhu and Fu Ling.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Bai Zhu + Fu Ling = Spleen support + fluid transformation."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Which three Xiao Yao San herbs resemble the core of the main Qi tonic formula, missing Ren Shen?",
+    "back": "<strong>Bai Zhu, Fu Ling, and Zhi Gan Cao.</strong><br><br>Your teacher emphasized these as three major herbs from the primary Qi tonic formula, with Ren Shen missing.",
+    "hook": "<strong>Golden Clue: </strong> Bai Zhu + Fu Ling + Zhi Gan Cao = almost the Qi tonic base."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What pattern does Xiao Yao San treat?",
+    "back": "<strong>Liver constraint with Blood deficiency and Spleen deficiency.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Move Liver, nourish Blood, strengthen Spleen."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is added to Xiao Yao San to make Jia Wei Xiao Yao San?",
+    "back": "<strong>Mu Dan Pi and Zhi Zi.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Jia Wei adds heat-clearing petals and gardenia."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does Jia Wei Xiao Yao San treat better than Xiao Yao San?",
+    "back": "<strong>Liver constraint with heat signs, especially irritability, emotional heat, and PMS-type menstrual regulation.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Xiao Yao San + heat = Jia Wei Xiao Yao San."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the key indication for Zhi Zi your teacher emphasized?",
+    "back": "<strong>Irritability.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Zhi Zi = irritable heat."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Tong Xie Yao Fang’s main presentation?",
+    "back": "<strong>Painful diarrhea with borborygmus, where pain improves after bowel movement.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Painful diarrhea relieved by BM = Tong Xie Yao Fang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What pattern does Tong Xie Yao Fang treat?",
+    "back": "<strong>Liver overacting on Spleen.</strong><br><br>Constraint and stress disturb Spleen transport, leading to cramping diarrhea.",
+    "hook": "<strong>Golden Clue: </strong> Liver attacks Spleen → painful diarrhea."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the main pattern for Ban Xia Xie Xin Tang?",
+    "back": "<strong>Hot above, cold below, clumping in the middle.</strong><br><br>This creates focal epigastric fullness, nausea/vomiting, and diarrhea.",
+    "hook": "<strong>Golden Clue: </strong> Hot upstairs, cold downstairs, stuck in the kitchen."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the “hot above” signs in Ban Xia Xie Xin Tang?",
+    "back": "<strong>Nausea and vomiting.</strong><br><br>Heat and rebellion disturb the upper/middle.",
+    "hook": "<strong>Golden Clue: </strong> Above = rebellious Stomach Qi."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the “cold below” signs in Ban Xia Xie Xin Tang?",
+    "back": "<strong>Diarrhea.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Below = cold diarrhea."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does the “middle mix” create in Ban Xia Xie Xin Tang?",
+    "back": "<strong>Pi syndrome: focal epigastric fullness / glomus.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Mixed hot-cold in the middle = Pi."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Ban Xia Xie Xin Tang use Huang Qin and Huang Lian?",
+    "back": "<strong>They clear heat from the middle/upper aspect of the pattern.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Bitter-cold pair clears the heat part of the mix."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why does Ban Xia Xie Xin Tang use Gan Jiang?",
+    "back": "<strong>Gan Jiang warms the cold part of the mixed hot/cold pattern.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Gan Jiang = warms below/cold center."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "How is Gan Cao Xie Xin Tang different from Ban Xia Xie Xin Tang?",
+    "back": "<strong>Gan Cao Xie Xin Tang adds more Zhi Gan Cao.</strong><br><br>It is used when the pattern includes more deficiency, emotional/sleep disturbance, or Hu Huo-type signs.",
+    "hook": "<strong>Golden Clue: </strong> More Gan Cao = more harmonizing and calming."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does Hu Huo suggest in the Gan Cao Xie Xin Tang discussion?",
+    "back": "<strong>Extra heat with mental, emotional, and sleep disorder features.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Hu Huo = mouth/mental/sleep weirdness with heat disturbance."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "How is Sheng Jiang Xie Xin Tang different from Ban Xia Xie Xin Tang?",
+    "back": "<strong>It has the same core pattern plus more fluid metabolism dysfunction.</strong><br><br>Think sloshing guts, Stomach water sounds, and more borborygmus.",
+    "hook": "<strong>Golden Clue: </strong> Sheng Jiang Xie Xin Tang = Ban Xia Xie Xin Tang + sloshing fluids."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What symptom image points most strongly to Sheng Jiang Xie Xin Tang?",
+    "back": "<strong>Sloshing guts / borborygmus from fluid accumulation in the middle.</strong>",
+    "hook": "<strong>Golden Clue: </strong> If you can hear the water, think Sheng Jiang Xie Xin Tang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Xiang Ru San’s key presentation?",
+    "back": "<strong>Summer-heat with exterior cold and dampness, typically with no sweating.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Summer Ma Huang: closed exterior in summer damp."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "Why is Xiang Ru called “summer Ma Huang”?",
+    "back": "<strong>Because it releases the exterior and promotes sweating in summer exterior-cold/damp patterns.</strong>",
+    "hook": "<strong>Golden Clue: </strong> It opens the pores when summer damp-cold has closed them."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does “no sweating” tell you in the summer-heat comparison?",
+    "back": "<strong>Think Xiang Ru San.</strong><br><br>The exterior is closed and needs to be released through sweating.",
+    "hook": "<strong>Golden Clue: </strong> No sweat = Xiang Ru San."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is Liu Yi San’s key presentation?",
+    "back": "<strong>Summer-heat with sweating, dampness, and urinary pathway treatment.</strong><br><br>The pathogen is vented through urination instead of the skin.",
+    "hook": "<strong>Golden Clue: </strong> Sweating already present → do not force the pores; drain through urine."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What are the two herbs in Liu Yi San?",
+    "back": "<strong>Hua Shi and Gan Cao.</strong><br><br>The classic ratio is six parts Hua Shi to one part Gan Cao.",
+    "hook": "<strong>Golden Clue: </strong> Liu Yi = six-to-one."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does Hua Shi do in Liu Yi San?",
+    "back": "<strong>Clears summer-heat and promotes urination to drain dampness.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Hua Shi turns heat-damp into urine exit."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What does Gan Cao do in Liu Yi San?",
+    "back": "<strong>Harmonizes and protects the middle while moderating the formula.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Gan Cao keeps the drain from being too harsh."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "What is the exam shortcut for Xiang Ru San vs Liu Yi San?",
+    "back": "<strong>Xiang Ru San = no sweating, release exterior. Liu Yi San = sweating, promote urination.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Sweat absent? Open skin. Sweat present? Drain urine."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has cold hands and feet. How do you choose between Si Ni San and Si Ni Tang?",
+    "back": "<strong>Ask if it is Qi constraint or true Yang collapse.</strong><br><br>Si Ni San: stress/Qi stagnation, wiry signs, digestive constraint. Si Ni Tang: severe cold, weak pulse, collapse, Yang deficiency.",
+    "hook": "<strong>Golden Clue: </strong> Cold limbs are not always Yang deficiency."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has PMS and irritability. Xiao Yao San or Jia Wei Xiao Yao San?",
+    "back": "<strong>Jia Wei Xiao Yao San if heat signs/irritability are prominent.</strong><br><br>Xiao Yao San is less heat-clearing.",
+    "hook": "<strong>Golden Clue: </strong> Irritability makes you reach for Zhi Zi and Mu Dan Pi."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has alternating fever/chills, nausea, bitter taste, and wiry pulse. Which formula?",
+    "back": "<strong>Xiao Chai Hu Tang.</strong>",
+    "hook": "<strong>Golden Clue: </strong> This is the classic Shaoyang clue cluster."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has fright palpitations and emotional shock on top of Shaoyang signs. Which formula?",
+    "back": "<strong>Chai Hu Jia Long Gu Mu Li Tang.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Shaoyang + Shen shock = add Long Gu and Mu Li."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has painful diarrhea with borborygmus and relief after bowel movement. Which formula?",
+    "back": "<strong>Tong Xie Yao Fang.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Pain improves after BM = stagnation temporarily released."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has nausea/vomiting above, diarrhea below, and focal epigastric fullness. Which formula?",
+    "back": "<strong>Ban Xia Xie Xin Tang.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Hot above + cold below + Pi = Ban Xia Xie Xin Tang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A patient has Ban Xia Xie Xin Tang signs plus sloshing sounds and more fluid dysfunction. Which formula?",
+    "back": "<strong>Sheng Jiang Xie Xin Tang.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Sloshing = Sheng Jiang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A summer pattern has no sweat. Which formula?",
+    "back": "<strong>Xiang Ru San.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Closed pores in summer damp = Xiang Ru San."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "tag": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "front": "A summer pattern has sweating and needs damp-heat drained through urination. Which formula?",
+    "back": "<strong>Liu Yi San.</strong>",
+    "hook": "<strong>Golden Clue: </strong> Already sweating = pee it out."
+  }
+];
+
+const quizBank = [
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which formula is the primary Shaoyang pivot formula?",
+    "options": [
+      "Xiao Chai Hu Tang",
+      "Ban Xia Xie Xin Tang",
+      "Tong Xie Yao Fang",
+      "Liu Yi San"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Xiao Chai Hu Tang harmonizes and releases Shaoyang, especially with alternating fever and chills, bitter taste, nausea, wiry pulse, and irritability."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which clue most strongly points to a Shaoyang disorder?",
+    "options": [
+      "Severe constipation with abdominal pain",
+      "Alternating fever and chills",
+      "Profuse sweating with intense thirst",
+      "Painful diarrhea relieved by bowel movement"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Alternating fever and chills are the classic sign of the pathogen stuck in the Shaoyang pivot."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "In Xiao Chai Hu Tang, Chai Hu primarily does what?",
+    "options": [
+      "Warms devastated Yang",
+      "Opens/releases the Shaoyang pivot",
+      "Anchors fright palpitations",
+      "Promotes urination"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Chai Hu releases Shaoyang and moves constrained Liver/Gallbladder Qi."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "In Xiao Chai Hu Tang, Huang Qin primarily does what?",
+    "options": [
+      "Clears constrained Shaoyang heat",
+      "Tonifies Blood",
+      "Anchors Yang",
+      "Promotes sweating in summer"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Huang Qin clears heat from the Shaoyang while Chai Hu opens the pivot."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which pair in Xiao Chai Hu Tang helps nausea and vomiting?",
+    "options": [
+      "Long Gu + Mu Li",
+      "Mu Dan Pi + Zhi Zi",
+      "Ban Xia + Sheng Jiang",
+      "Fu Zi + Gan Jiang"
+    ],
+    "answer": 2,
+    "exp": "Correct! Here’s why: Ban Xia and Sheng Jiang harmonize the Stomach and direct rebellious Qi downward."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Chai Hu Jia Long Gu Mu Li Tang is best understood as what?",
+    "options": [
+      "Xiao Chai Hu Tang plus Shen-calming and anchoring",
+      "Xiao Yao San plus heat clearing",
+      "Si Ni Tang plus damp draining",
+      "Liu Yi San plus exterior release"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: It modifies Xiao Chai Hu Tang for Shaoyang disorder with fright, palpitations, emotional shock, and Shen disturbance."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "What is the primary pattern of Si Ni San?",
+    "options": [
+      "True Yang collapse",
+      "Liver Qi constraint overacting on Spleen",
+      "Summer-heat with sweating",
+      "Hot above and cold below"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Si Ni San treats constrained Qi, not true Yang collapse."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which formula treats true Yang collapse with cold limbs?",
+    "options": [
+      "Si Ni San",
+      "Si Ni Tang",
+      "Xiao Yao San",
+      "Tong Xie Yao Fang"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Si Ni Tang warms and rescues devastated Yang using Fu Zi, Gan Jiang, and Gan Cao."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which set lists the four herbs of Si Ni San?",
+    "options": [
+      "Fu Zi, Gan Jiang, Gan Cao, Ren Shen",
+      "Chai Hu, Bai Shao, Zhi Shi, Gan Cao",
+      "Dang Gui, Bai Shao, Bai Zhu, Fu Ling",
+      "Hua Shi, Gan Cao, Bo He, Lian Qiao"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Si Ni San is Chai Hu, Bai Shao, Zhi Shi, and Gan Cao."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which modern use did your teacher emphasize for Si Ni San?",
+    "options": [
+      "IBS / irritable bowel digestive use",
+      "Severe Yang collapse",
+      "Sloshing guts",
+      "Summer exterior cold with no sweating"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Si Ni San is often used for stress-related digestive constraint such as IBS-type patterns."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Xiao Yao San is a modification of which formula?",
+    "options": [
+      "Liu Yi San",
+      "Ban Xia Xie Xin Tang",
+      "Si Ni San",
+      "Ma Huang Tang"
+    ],
+    "answer": 2,
+    "exp": "Correct! Here’s why: Your teacher emphasized Xiao Yao San as Si Ni San with Blood tonification and Spleen strengthening added."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which herbs in Xiao Yao San tonify Blood?",
+    "options": [
+      "Bai Zhu + Fu Ling",
+      "Dang Gui + Bai Shao",
+      "Hua Shi + Gan Cao",
+      "Long Gu + Mu Li"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Dang Gui and Bai Shao nourish Blood and soften the Liver."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which herbs in Xiao Yao San strengthen Spleen and transform fluids?",
+    "options": [
+      "Bai Zhu + Fu Ling",
+      "Chai Hu + Huang Qin",
+      "Ban Xia + Sheng Jiang",
+      "Mu Dan Pi + Zhi Zi"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Bai Zhu and Fu Ling strengthen Spleen and transform fluids."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "What additions make Jia Wei Xiao Yao San more heat-clearing?",
+    "options": [
+      "Long Gu + Mu Li",
+      "Mu Dan Pi + Zhi Zi",
+      "Fu Zi + Gan Jiang",
+      "Hua Shi + Gan Cao"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Mu Dan Pi and Zhi Zi clear constrained heat; Zhi Zi especially targets irritability."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "What is Zhi Zi’s key indication emphasized by your teacher?",
+    "options": [
+      "Irritability",
+      "No sweating",
+      "Fright palpitations",
+      "Severe constipation"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Zhi Zi is a major clue for irritability from heat constraint."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which formula is most associated with painful diarrhea relieved by bowel movement?",
+    "options": [
+      "Tong Xie Yao Fang",
+      "Xiao Chai Hu Tang",
+      "Liu Yi San",
+      "Si Ni Tang"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Tong Xie Yao Fang treats Liver overacting on Spleen with painful diarrhea, borborygmus, and relief after BM."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "What is the classic pattern image for Ban Xia Xie Xin Tang?",
+    "options": [
+      "Cold above, hot below",
+      "Hot above, cold below, clumping in the middle",
+      "Pure exterior wind-cold",
+      "Yang collapse"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Ban Xia Xie Xin Tang treats mixed hot/cold with Pi syndrome in the middle."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which symptom belongs to the “hot above” part of Ban Xia Xie Xin Tang?",
+    "options": [
+      "Diarrhea",
+      "Nausea and vomiting",
+      "Cold limbs from Yang collapse",
+      "No sweating"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Nausea and vomiting show rebellious Stomach Qi in the upper/middle aspect."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which symptom belongs to the “cold below” part of Ban Xia Xie Xin Tang?",
+    "options": [
+      "Diarrhea",
+      "Bitter taste",
+      "Fright palpitation",
+      "Irritability only"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Diarrhea reflects the cold/lower aspect of the mixed pattern."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Gan Cao Xie Xin Tang differs by adding more what?",
+    "options": [
+      "Zhi Gan Cao",
+      "Mu Dan Pi",
+      "Hua Shi",
+      "Long Gu"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: More Zhi Gan Cao increases harmonizing support and is linked with Hu Huo-type emotional/sleep disturbance."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Sheng Jiang Xie Xin Tang is Ban Xia Xie Xin Tang plus more what?",
+    "options": [
+      "Blood deficiency",
+      "Fluid metabolism dysfunction / sloshing",
+      "True Yang collapse",
+      "Exterior wind-heat"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Sheng Jiang Xie Xin Tang points to sloshing guts, borborygmus, and Stomach fluid disturbance."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Which formula is called “summer Ma Huang”?",
+    "options": [
+      "Xiang Ru San",
+      "Liu Yi San",
+      "Xiao Yao San",
+      "Ban Xia Xie Xin Tang"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Xiang Ru San releases the exterior and promotes sweating in summer damp-cold patterns."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "A summer pattern has no sweating. Which formula should you think of first?",
+    "options": [
+      "Liu Yi San",
+      "Xiang Ru San",
+      "Jia Wei Xiao Yao San",
+      "Gan Cao Xie Xin Tang"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: No sweating means the exterior is closed; Xiang Ru San releases through the skin."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "A summer-heat pattern has sweating and needs the pathogen drained through urination. Which formula?",
+    "options": [
+      "Xiang Ru San",
+      "Liu Yi San",
+      "Si Ni Tang",
+      "Tong Xie Yao Fang"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Liu Yi San clears summer-heat and drains damp through urination."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "What are the two herbs in Liu Yi San?",
+    "options": [
+      "Hua Shi + Gan Cao",
+      "Chai Hu + Huang Qin",
+      "Mu Dan Pi + Zhi Zi",
+      "Ban Xia + Sheng Jiang"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Liu Yi San is the six-to-one powder of Hua Shi and Gan Cao."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Cold limbs from Qi constraint point to which formula?",
+    "options": [
+      "Si Ni San",
+      "Si Ni Tang",
+      "Liu Yi San",
+      "Sheng Jiang Xie Xin Tang"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Si Ni San treats cold extremities from constrained Qi, not Yang collapse."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Cold limbs with collapse, severe cold, diarrhea, and weak pulse point to which formula?",
+    "options": [
+      "Si Ni San",
+      "Si Ni Tang",
+      "Xiao Yao San",
+      "Xiang Ru San"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: This is true Yang deficiency/collapse, the realm of Si Ni Tang."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "PMS with irritability and heat signs points more strongly to which formula?",
+    "options": [
+      "Xiao Yao San",
+      "Jia Wei Xiao Yao San",
+      "Si Ni Tang",
+      "Liu Yi San"
+    ],
+    "answer": 1,
+    "exp": "Correct! Here’s why: Jia Wei Xiao Yao San adds Mu Dan Pi and Zhi Zi to clear heat and target irritability."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Sloshing guts with Ban Xia Xie Xin Tang signs points to which formula?",
+    "options": [
+      "Sheng Jiang Xie Xin Tang",
+      "Gan Cao Xie Xin Tang",
+      "Tong Xie Yao Fang",
+      "Xiao Chai Hu Tang"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Sheng Jiang Xie Xin Tang adds emphasis on fluid metabolism dysfunction and borborygmus."
+  },
+  {
+    "deck": "test1_harmonizing_summer_heat",
+    "q": "Fright palpitations and Heart shock with Shaoyang disorder point to which formula?",
+    "options": [
+      "Chai Hu Jia Long Gu Mu Li Tang",
+      "Jia Wei Xiao Yao San",
+      "Ban Xia Xie Xin Tang",
+      "Liu Yi San"
+    ],
+    "answer": 0,
+    "exp": "Correct! Here’s why: Long Gu and Mu Li anchor and calm the Shen in a Xiao Chai Hu Tang modification."
+  }
+];
+
+const sortCasesBase = [
+  {
+    "stem": "Alternating fever and chills, bitter taste, nausea/vomiting, wiry pulse.",
+    "answer": "Xiao Chai Hu Tang",
+    "why": "This is the classic Shaoyang pivot pattern."
+  },
+  {
+    "stem": "Shaoyang signs plus fright palpitations, anxiety, emotional shock, and insomnia.",
+    "answer": "Chai Hu Jia Long Gu Mu Li Tang",
+    "why": "This is Xiao Chai Hu Tang modified to anchor and calm the Shen."
+  },
+  {
+    "stem": "Cold hands/feet from constrained Qi, stress digestion, possible IBS.",
+    "answer": "Si Ni San",
+    "why": "Cold limbs here are from Qi stagnation, not Yang collapse."
+  },
+  {
+    "stem": "Severe cold limbs, diarrhea, weak pulse, collapse signs.",
+    "answer": "Si Ni Tang",
+    "why": "This is true Yang collapse."
+  },
+  {
+    "stem": "Liver constraint with Blood deficiency and Spleen deficiency; PMS, fatigue, digestion issues.",
+    "answer": "Xiao Yao San",
+    "why": "It moves Liver Qi, nourishes Blood, and strengthens Spleen."
+  },
+  {
+    "stem": "Xiao Yao San pattern plus heat, irritability, emotional heat, PMS heat signs.",
+    "answer": "Jia Wei Xiao Yao San",
+    "why": "Mu Dan Pi and Zhi Zi increase heat clearing."
+  },
+  {
+    "stem": "Painful diarrhea, borborygmus, pain relieved after bowel movement.",
+    "answer": "Tong Xie Yao Fang",
+    "why": "This is Liver overacting on Spleen with temporary relief after stool moves."
+  },
+  {
+    "stem": "Nausea/vomiting above, diarrhea below, focal epigastric fullness in the middle.",
+    "answer": "Ban Xia Xie Xin Tang",
+    "why": "Hot above, cold below, clumping in the middle."
+  },
+  {
+    "stem": "Ban Xia Xie Xin Tang pattern plus more emotional/sleep/mental disturbance, Hu Huo emphasis.",
+    "answer": "Gan Cao Xie Xin Tang",
+    "why": "More Zhi Gan Cao increases harmonizing and supports the disturbed middle/Shen presentation."
+  },
+  {
+    "stem": "Ban Xia Xie Xin Tang pattern plus sloshing guts and more borborygmus.",
+    "answer": "Sheng Jiang Xie Xin Tang",
+    "why": "This adds more fluid metabolism dysfunction."
+  },
+  {
+    "stem": "Summer exterior cold-damp pattern with no sweating.",
+    "answer": "Xiang Ru San",
+    "why": "No sweat means release the exterior through sweating."
+  },
+  {
+    "stem": "Summer-heat with sweating; drain damp-heat through urination.",
+    "answer": "Liu Yi San",
+    "why": "Sweating is already present, so the formula drains through urine."
+  }
+];
+
+const missedQuestionBank = [];
+
+function shuffle(arr){
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+
+    const STORAGE_KEYS = {
+      flashState: 'her102_test1_flashState_v1',
+      quizStats: 'her102_test1_quizStats_v1',
+      rehabStats: 'her102_test1_rehabStats_v1',
+      missedDeck: 'her102_test1_missedDeck_v1',
+      masterySeen: 'her102_test1_masterySeen_v1'
+    };
+
+    function slugifyText(value){
+      return String(value || '')
+        .toLowerCase()
+        .replace(/&amp;/g, 'and')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function getQuestionId(item, fallbackDeck = 'general'){
+      if(item.id) return item.id;
+      const seed = item.q || item.front || item.stem || item.a || 'card';
+      return `${fallbackDeck}__${slugifyText(seed).slice(0, 120)}`;
+    }
+
+    const quizLookup = {};
+    quizBank.forEach((item, idx) => {
+      item.id = getQuestionId(item, item.deck || `quiz${idx}`);
+      quizLookup[item.id] = item;
+    });
+
+    flashcards.forEach((item, idx) => {
+      item.id = getQuestionId(item, item.deck || `flash${idx}`);
+    });
+
+    const defaultFlashState = { sealedIds: [], foggyIds: [] };
+    let flashState = JSON.parse(localStorage.getItem(STORAGE_KEYS.flashState) || 'null') || defaultFlashState;
+    if(!Array.isArray(flashState.sealedIds)) flashState.sealedIds = [];
+    if(!Array.isArray(flashState.foggyIds)) flashState.foggyIds = [];
+
+    let flashSeen = flashState.sealedIds.length;
+    let quizStats = JSON.parse(localStorage.getItem(STORAGE_KEYS.quizStats) || '{"right":0,"total":0}');
+    let rehabStats = JSON.parse(localStorage.getItem(STORAGE_KEYS.rehabStats) || '{"right":0,"total":0}');
+
+    function buildMissedEntryFromQuestion(question){
+      return {
+        id: question.id,
+        deck: question.deck,
+        q: question.q,
+        a: question.options?.[question.answer] ?? '',
+        options: Array.isArray(question.options) ? [...question.options] : [],
+        why: question.exp || '',
+        shaky: false,
+        masteryCount: 0,
+        timesMissed: 1,
+        lastUpdated: Date.now()
+      };
+    }
+
+    function normalizeMissedDeck(rawDeck){
+      if(!Array.isArray(rawDeck)) return [];
+      const normalized = [];
+      rawDeck.forEach((item, idx) => {
+        const fallbackId = getQuestionId(item, item.deck || `missed${idx}`);
+        const fromQuiz = item.id && quizLookup[item.id] ? quizLookup[item.id] : null;
+        const qText = item.q || fromQuiz?.q || '';
+        const options = Array.isArray(item.options) && item.options.length ? [...item.options] : (fromQuiz?.options ? [...fromQuiz.options] : []);
+        const answerText = item.a || (typeof item.answer === 'number' && options[item.answer] ? options[item.answer] : '') || (fromQuiz && fromQuiz.options?.[fromQuiz.answer]) || '';
+        if(!qText || !options.length || !answerText) return;
+        normalized.push({
+          id: item.id || fallbackId,
+          deck: item.deck || fromQuiz?.deck || 'missed',
+          q: qText,
+          a: answerText,
+          options,
+          why: item.why || fromQuiz?.exp || '',
+          shaky: Boolean(item.shaky),
+          masteryCount: Number(item.masteryCount || item.correctStreak || 0),
+          timesMissed: Number(item.timesMissed || 1),
+          lastUpdated: Number(item.lastUpdated || Date.now())
+        });
+      });
+      return normalized;
+    }
+
+    const legacyMissed = [];
+    let missedDeckState = normalizeMissedDeck(JSON.parse(localStorage.getItem(STORAGE_KEYS.missedDeck) || 'null') || legacyMissed);
+    let missedState = missedDeckState;
+    let quizMissedDeck = missedDeckState;
+    let quizMissedProgress = {};
+    let masterySeen = JSON.parse(localStorage.getItem(STORAGE_KEYS.masterySeen) || '{}');
+
+    function saveStats(){
+      flashSeen = flashState.sealedIds.length;
+      localStorage.setItem(STORAGE_KEYS.flashState, JSON.stringify(flashState));
+      localStorage.setItem(STORAGE_KEYS.quizStats, JSON.stringify(quizStats));
+      localStorage.setItem(STORAGE_KEYS.rehabStats, JSON.stringify(rehabStats));
+      localStorage.setItem(STORAGE_KEYS.missedDeck, JSON.stringify(missedDeckState));
+      localStorage.setItem(STORAGE_KEYS.masterySeen, JSON.stringify(masterySeen));
+      localStorage.removeItem('template_flashSeen');
+      localStorage.removeItem('template_missedState');
+      localStorage.removeItem('template_quizMissedDeck');
+      localStorage.removeItem('template_quizMissedProgress');
+      updateStats();
+    }
+
+    function updateMissedAliases(){
+      missedState = missedDeckState;
+      quizMissedDeck = missedDeckState;
+    }
+
+    function addQuestionToMissed(question){
+      if(!question || !question.id) return;
+      const existing = missedDeckState.find(item => item.id === question.id);
+      if(existing){
+        existing.timesMissed = Number(existing.timesMissed || 0) + 1;
+        existing.masteryCount = 0;
+        existing.lastUpdated = Date.now();
+      } else {
+        missedDeckState.unshift(buildMissedEntryFromQuestion(question));
+      }
+      updateMissedAliases();
+      saveStats();
+    }
+
+    function registerMissedSuccess(questionId){
+      const index = missedDeckState.findIndex(item => item.id === questionId);
+      if(index === -1) return false;
+      const entry = missedDeckState[index];
+      entry.masteryCount = Number(entry.masteryCount || 0) + 1;
+      entry.lastUpdated = Date.now();
+      const mastered = entry.masteryCount >= 3;
+      if(mastered){
+        const finished = missedDeckState.splice(index, 1)[0];
+        masterySeen[questionId] = true;
+        showSacredCycleComplete(`✦ Sacred Cycle Complete ✦`, `Missed question mastered: ${finished.q}`);
+      }
+      updateMissedAliases();
+      saveStats();
+      return mastered;
+    }
+
+    function registerMissedFailure(questionId){
+      const entry = missedDeckState.find(item => item.id === questionId);
+      if(!entry) return;
+      entry.masteryCount = 0;
+      entry.lastUpdated = Date.now();
+      saveStats();
+    }
+
+    function showSacredCycleComplete(title, text){
+      const overlay = document.getElementById('sacredCycleOverlay');
+      const titleEl = document.getElementById('sacredCycleTitle');
+      const textEl = document.getElementById('sacredCycleText');
+      if(!overlay || !titleEl || !textEl) return;
+      titleEl.textContent = title || '✦ Sacred Cycle Complete ✦';
+      textEl.textContent = text || 'A full study cycle has been sealed.';
+      overlay.classList.remove('show');
+      void overlay.offsetWidth;
+      overlay.classList.add('show');
+      clearTimeout(showSacredCycleComplete._timer);
+      showSacredCycleComplete._timer = setTimeout(() => overlay.classList.remove('show'), 1800);
+    }
+
+    const teacherLogicData = {
+  "most_important": {
+    "title": "Most Important Board-Exam Triggers",
+    "headers": ["Seeing this...", "Think this..."],
+    "rows": [
+      ["Shaoyang clue cluster", "Alternating fever & chills + bitter taste + nausea/vomiting + wiry pulse = Xiao Chai Hu Tang. Shaoyang is its own pivot stage, not Taiyang + Yangming combined."],
+      ["Cold limbs trap", "Cold extremities do not automatically mean Yang collapse. Si Ni San = Qi constraint; Si Ni Tang = true Yang collapse with severe cold, diarrhea, fatigue, weak pulse, collapse."],
+      ["Heat added to Xiao Yao logic", "Xiao Yao San moves Liver Qi, nourishes Blood, and strengthens Spleen. Add Mu Dan Pi + Zhi Zi for constrained Heat, irritability, PMS heat = Jia Wei Xiao Yao San."],
+      ["Xie Xin Tang family", "Hot above + cold below + focal epigastric fullness/Pi syndrome = Ban Xia Xie Xin Tang logic. Sloshing/borborygmus points to Sheng Jiang Xie Xin Tang."],
+      ["Summer-Heat exit route", "No sweating = Xiang Ru San opens the exterior. Sweating already present = Liu Yi San drains summer damp through urination."]
+    ]
+  },
+  "test1_harmonizing_summer_heat": {
+    "title": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "headers": ["Seeing this...", "Think this..."],
+    "rows": [
+      ["Harmonizing formulas", "Harmonizing means the problem is relational: stuck, constrained, mixed hot/cold, rebellious, or dysregulated. The board move is to ask which relationship is broken: Shaoyang pivot, Liver/Spleen, Spleen/Stomach ascent-descent, or summer damp/fluid pathway."],
+      ["Shaoyang disorder", "Shaoyang is the pivot layer between Exterior and Interior. It is not fully external, not fully internal, and not a simple Taiyang + Yangming combination. Teacher emphasis: it is its own pivot system where the pathogen is stuck."],
+      ["Xiao Chai Hu Tang", "Classic clue cluster: alternating fever & chills, bitter taste, nausea/vomiting, dry throat, irritability, wiry pulse, fullness in chest/hypochondrium. Chai Hu opens the pivot; Huang Qin clears trapped Shaoyang Heat; Ban Xia + Sheng Jiang redirect rebellious Stomach Qi downward; Ren Shen + Da Zao + Gan Cao protect the middle."],
+      ["Chai Hu Jia Long Gu Mu Li Tang", "Think Xiao Chai Hu Tang + spirit disturbance + fright/shock. If Shaoyang signs are paired with fright palpitations, Heart shock, anxiety, insomnia, emotional instability, chest oppression, or possible constipation, the formula must also anchor Yang and calm Shen with Long Gu + Mu Li."],
+      ["Si Ni San vs Si Ni Tang", "This is a favorite trap because both can show cold limbs. Si Ni San = Liver Qi constraint overacting on Spleen; Qi cannot reach the limbs. Si Ni Tang = true Yang deficiency/collapse with severe cold, icy limbs, diarrhea, fatigue, weak pulse, collapse. Always ask: Qi stuck or Yang dying?"],
+      ["Si Ni San mechanism", "Four-herb logic: Chai Hu moves constrained Liver Qi; Bai Shao softens Liver and protects Yin/Blood; Zhi Shi breaks stagnation; Gan Cao harmonizes. Teacher emphasis: modern usage for digestive disorders/IBS, stress digestion, abdominal pain."],
+      ["Xiao Yao San", "Teacher shortcut: Si Ni San + Blood tonification + Spleen strengthening. Pattern = Liver constraint + Blood deficiency + Spleen deficiency. It moves, nourishes, and strengthens all at once: stress, fatigue, poor digestion, PMS, irregular menstruation, emotional dysregulation, poor appetite."],
+      ["Jia Wei Xiao Yao San", "Added Mu Dan Pi + Zhi Zi to clear constrained Heat. Zhi Zi high-yield indication = irritability. Choose Jia Wei when the Xiao Yao pattern has emotional heat, PMS heat, irritability, or Liver stagnation transforming into Heat."],
+      ["Tong Xie Yao Fang", "Painful diarrhea + borborygmus + pain relieved after bowel movement = Liver overacting on Spleen. The pain improves after BM because stagnation is temporarily relieved. Fang Feng is the surprising herb: it spreads Liver and stops diarrhea."],
+      ["Ban Xia Xie Xin Tang", "Core pattern = Pi syndrome/glomus: hot above, cold below, clumping in the middle. Hot above gives nausea/vomiting; cold below gives diarrhea; middle burner disruption gives focal fullness/distention. Strategy: clear Heat, warm Cold, harmonize Stomach descent and Spleen ascent."],
+      ["Gan Cao Xie Xin Tang", "Same Xie Xin family logic but with more Zhi Gan Cao. More Gan Cao means more moderating, nourishing, harmonizing, and calming. Teacher emphasis: Hu Huo association with heat toxicity, emotional symptoms, sleep disturbance, and mental symptoms."],
+      ["Sheng Jiang Xie Xin Tang", "Same core Ban Xia Xie Xin Tang pattern, but fluid metabolism dysfunction is more prominent. Key clues: borborygmus, sloshing sounds, digestive fluid accumulation. If you can hear the water, think Sheng Jiang Xie Xin Tang."],
+      ["Xiang Ru San", "Summer-Heat with exterior cold + dampness and NO SWEATING. The exterior is closed, so the formula releases the exterior, transforms damp, and promotes urination. Teacher phrase: Summer Ma Huang because it releases the exterior in summer and induces sweating, but is gentler and damp-focused."],
+      ["Liu Yi San", "Summer-Heat with sweating. Since the skin route is already open, the pathogen exits through urination instead of forced sweating. Hua Shi clears Heat and drains damp; Gan Cao harmonizes and protects the middle. Six-to-one ratio = Hua Shi : Gan Cao."],
+      ["Question dissection shortcut", "First identify the family: Shaoyang, Liver/Spleen, Xie Xin Tang, or Summer-Heat. Then use the differentiator: alternating fever/chills, cold-limb mechanism, heat/irritability, painful diarrhea relieved by BM, hot/cold clump, sloshing, no sweat vs sweat."],
+      ["Why distractors are wrong", "Most wrong answers share one surface clue but miss the mechanism. Cold limbs alone does not prove Si Ni Tang; PMS alone does not prove Jia Wei; diarrhea alone does not prove Tong Xie Yao Fang; summer heat alone does not prove Liu Yi San. The mechanism decides."],
+      ["Likely future exam pattern", "Expect comparison questions. Teacher-style traps will likely ask you to separate similar formulas by one decisive clue: Shaoyang vs Liver/Spleen, Qi constraint vs Yang collapse, Xiao Yao vs Jia Wei, Ban Xia vs Sheng Jiang Xie Xin Tang, Xiang Ru vs Liu Yi San."]
+    ]
+  }
+};
+
+const memoryLanternData = {
+  "most_important": {
+    "title": "Most Important Board-Exam Triggers",
+    "headers": ["Seeing this...", "Think this..."],
+    "rows": [
+      ["Shaoyang", "A door hinge stuck between outside and inside."],
+      ["Si Ni San vs Si Ni Tang", "Traffic stuck vs fire dying."],
+      ["Xiao Yao vs Jia Wei", "The free wanderer gets hot: add Mu Dan Pi + Zhi Zi."],
+      ["Xie Xin Tang", "Hot upstairs, cold downstairs, traffic jam in the kitchen."],
+      ["Summer-Heat formulas", "No sweat = skin gate; sweating = urine river."]
+    ]
+  },
+  "test1_harmonizing_summer_heat": {
+    "title": "Test 1 - Harmonizing & Dispel Summer-Heat Formulas",
+    "headers": ["Image / trigger", "Remember this..."],
+    "rows": [
+      ["Harmonizing", "A mediator at a family council: not attacking one enemy, but restoring communication between systems."],
+      ["Shaoyang", "The pathogen is trapped in a revolving door: not outside, not inside, just spinning at the pivot."],
+      ["Xiao Chai Hu Tang", "Bitter mouth, wiry pulse, nausea, alternating fever/chills: Chai Hu opens the hinge while Huang Qin clears the heat behind it."],
+      ["Ban Xia + Sheng Jiang", "Two hands gently turn rebellious Stomach Qi downward so nausea and vomiting stop rising."],
+      ["Chai Hu Jia Long Gu Mu Li Tang", "The Shaoyang doorway startled the Heart/Shen; dragon bone and oyster shell weigh the spirit back into the body."],
+      ["Long Gu + Mu Li", "Fossil bone and shell become spiritual paperweights: anchor floating Yang, fright, shock, and restless Shen."],
+      ["Si Ni San", "Cold fingers from a traffic jam: the road is blocked, but the furnace is still alive."],
+      ["Si Ni Tang", "The inner hearth is going out: Fu Zi and Gan Jiang rush in like emergency firekeepers."],
+      ["Si Ni San herbs", "Chai Hu opens the knot, Bai Shao softens the rope, Zhi Shi breaks the blockage, Gan Cao keeps peace."],
+      ["Xiao Yao San", "The overwhelmed woman formula: move the Liver, feed the Blood, strengthen the Spleen, soften the emotional storm."],
+      ["Xiao Yao mechanism", "Emotion constrains Liver → Liver attacks Spleen → digestion weakens → Blood becomes deficient → emotions worsen."],
+      ["Jia Wei Xiao Yao San", "The free wanderer has heat in her cheeks and irritation in her voice: Mu Dan Pi + Zhi Zi cool the fire."],
+      ["Zhi Zi", "A little gardenia lamp cooling irritability."],
+      ["Tong Xie Yao Fang", "A cramped knot in the gut loosens after the bowel movement; the pressure exits and the pain eases."],
+      ["Fang Feng in Tong Xie Yao Fang", "The surprising wind-herb opens the Liver knot and helps stop diarrhea."],
+      ["Ban Xia Xie Xin Tang", "A three-story house: nausea upstairs, diarrhea downstairs, and a blocked kitchen in the middle."],
+      ["Pi syndrome", "A focal knot in the epigastrium: the middle burner became a traffic circle with no exit."],
+      ["Gan Cao Xie Xin Tang", "More honeyed licorice soothes the chaotic center and calms the emotional static."],
+      ["Hu Huo", "Heat toxicity with strange mouth/body/mental unrest: the formula needs more calming harmony."],
+      ["Sheng Jiang Xie Xin Tang", "Same hot-cold traffic jam, but now the pipes are sloshing and the belly is noisy."],
+      ["Xiang Ru San", "Summer Ma Huang: humid summer locks the pores, so Xiang Ru opens the sweaty gate."],
+      ["Liu Yi San", "The swamp is already sweating, so Hua Shi drains the wet summer heat through the urine river."],
+      ["Hua Shi : Gan Cao", "Six slippery stones to one sweet harmonizer: drain damp, protect the middle."],
+      ["Board test ritual", "Family first, differentiator second: pivot, Qi stuck, Yang collapse, Heat added, painful diarrhea, hot/cold clump, sloshing, skin vs urine."],
+      ["Distractor warning", "A single shared symptom is a decoy. The winning answer has the mechanism."],
+      ["Test 1 master image", "Four temple rooms: Shaoyang hinge, Liver/Spleen knot, hot-cold kitchen, summer swamp."]
+    ]
+  }
+};
+
+function getSafeStudyPanelData(dataObj, selectedKey){
+  const builtInFallback = {
+    title: "Most Important Board-Exam Triggers",
+    headers: ["Seeing this...", "Think this..."],
+    rows: [
+      ["Pattern clue cluster", "Identify the formula family first, then choose by the decisive differentiating clue."],
+      ["Similar answer choices", "Do not chase shared symptoms. Ask which mechanism makes this formula inevitable."],
+      ["Teacher trap wording", "Surface clues can mislead; the correct answer matches pattern, category, and mechanism."],
+      ["Last-minute review", "Use Most Important as the compressed board-review layer before moving into detailed deck sections."]
+    ]
+  };
+
+  const fallback = (dataObj && dataObj["most_important"] && Array.isArray(dataObj["most_important"].rows) && dataObj["most_important"].rows.length)
+    ? dataObj["most_important"]
+    : builtInFallback;
+
+  const selected = (dataObj && selectedKey && dataObj[selectedKey]) ? dataObj[selectedKey] : fallback;
+  const selectedRows = Array.isArray(selected.rows) ? selected.rows.filter(row => Array.isArray(row) && row.length) : [];
+
+  return selectedRows.length ? selected : fallback;
+}
+
+function renderSelectableTable(targetId, dataObj, selectedKey){
+  const target = document.getElementById(targetId);
+  if(!target) return;
+
+  const data = getSafeStudyPanelData(dataObj, selectedKey || "most_important");
+  const headers = Array.isArray(data.headers) && data.headers.length ? data.headers : ["Seeing this...", "Think this..."];
+  const safeRows = Array.isArray(data.rows) ? data.rows.filter(row => Array.isArray(row) && row.length) : [];
+  const rows = safeRows.length ? safeRows : getSafeStudyPanelData(dataObj, "most_important").rows;
+
+  const headerHtml = '<tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+  const rowHtml = rows.map(row => '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>').join('');
+
+  target.innerHTML = `<h3>${data.title || 'Most Important Board-Exam Triggers'}</h3><table class="table">${headerHtml}${rowHtml}</table>`;
+}
+
+function renderTeacherLogic(){
+      const select = document.getElementById('teacherLogicSelect');
+      let selected = select ? (select.value || 'most_important') : 'most_important';
+      if(!teacherLogicData[selected] || !Array.isArray(teacherLogicData[selected].rows) || !teacherLogicData[selected].rows.length){
+        selected = 'most_important';
+        if(select) select.value = 'most_important';
+      }
+      renderSelectableTable('teacherLogicContent', teacherLogicData, selected);
+    }
+    function renderMemoryLanterns(){
+      const select = document.getElementById('memoryLanternSelect');
+      let selected = select ? (select.value || 'most_important') : 'most_important';
+      if(!memoryLanternData[selected] || !Array.isArray(memoryLanternData[selected].rows) || !memoryLanternData[selected].rows.length){
+        selected = 'most_important';
+        if(select) select.value = 'most_important';
+      }
+      renderSelectableTable('memoryLanternContent', memoryLanternData, selected);
+    }
+
+
+    function enforceDefaultStudyPanels(){
+      const pearlsSelect = document.getElementById('teacherLogicSelect');
+      const lanternSelect = document.getElementById('memoryLanternSelect');
+      if(pearlsSelect && (!pearlsSelect.value || !teacherLogicData[pearlsSelect.value])) pearlsSelect.value = 'most_important';
+      if(lanternSelect && (!lanternSelect.value || !memoryLanternData[lanternSelect.value])) lanternSelect.value = 'most_important';
+      renderTeacherLogic();
+      renderMemoryLanterns();
+    }
+
+    function activatePanel(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.classList.remove('channel-activate');
+      void el.offsetWidth;
+      el.classList.add('channel-activate');
+    }
+
+    function updateStats(){
+      const activeFlashDeck = document.getElementById('flashDeck')?.value || 'all';
+      const deckCards = getFlashDeckCards(activeFlashDeck);
+      const sealedInDeck = deckCards.filter(card => flashState.sealedIds.includes(card.id)).length;
+      document.getElementById('cardsSeen').textContent = `${sealedInDeck} | ${deckCards.length}`;
+      document.getElementById('quizAccuracy').textContent = quizStats.total ? Math.round((quizStats.right/quizStats.total)*100) + '%' : '0%';
+      document.getElementById('rehabScore').textContent = String(missedDeckState.length || 0);
+    }
+    function resetFlashProgress(){
+      const activeFlashDeck = document.getElementById('flashDeck')?.value || 'all';
+      const deckIds = getFlashDeckCards(activeFlashDeck).map(card => card.id);
+      flashState.sealedIds = flashState.sealedIds.filter(id => !deckIds.includes(id));
+      flashState.foggyIds = flashState.foggyIds.filter(id => !deckIds.includes(id));
+      flashSeen = flashState.sealedIds.length;
+      saveStats();
+      renderFlashcard();
+    }
+    function showTab(id){
+      document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function selectMode(id){
+      showTab(id);
+      if(id === 'flashcards') shuffleCurrentFlashDeck();
+      if(id === 'sorting') reshuffleSortCases();
+      if(id === 'quiz') resetQuizView();
+      if(id === 'missed') shuffleMissedPanels();
+    }
+
+    let flashDeckShuffled = [];
+    let flashIndex = 0;
+    let flashSessionTotal = 0;
+    let flashSessionSealed = 0;
+    let flashShowingTicket = false;
+    let quizShowingTicket = false;
+    let flashFoggyMap = JSON.parse(localStorage.getItem('her102_test1_flashFoggyMap_v1') || '{}');
+
+    function getFlashcardKey(card){
+      return `${card.deck}||${card.front}`;
+    }
+    function saveFlashFoggyMap(){
+      localStorage.setItem('her102_test1_flashFoggyMap_v1', JSON.stringify(flashFoggyMap));
+    }
+    function updateFlashcardFoggyMarker(card){
+      const el = document.getElementById('flashcard');
+      if(!el || !card) return;
+      const isFoggy = !!flashFoggyMap[getFlashcardKey(card)];
+      el.classList.toggle('foggy-marker', isFoggy);
+    }
+
+    function getFlashDeckCards(deck){
+      return deck === 'all' ? flashcards : flashcards.filter(f => f.deck === deck);
+    }
+    function getFilteredFlashcards(){
+      const deck = document.getElementById('flashDeck').value;
+      return getFlashDeckCards(deck);
+    }
+    function resetFlashcardToQuestionSide(){
+      const flashcardEl = document.getElementById('flashcard');
+      if(flashcardEl) flashcardEl.classList.remove('flipped');
+    }
+
+    function renderFlashcard(){
+      loadFlashcard();
+    }
+    function shuffleCurrentFlashDeck(){
+      const deck = document.getElementById('flashDeck').value;
+      flashDeckShuffled = shuffle(getFlashDeckCards(deck));
+      currentFlashCards = flashDeckShuffled;
+      flashIndex = 0;
+      flashShowingTicket = false;
+      resetFlashcardToQuestionSide();
+      setFlashActionButtonsVisibility(true);
+      const flashcardEl = document.getElementById('flashcard');
+      if(flashcardEl){
+        flashcardEl.classList.remove('hidden');
+        flashcardEl.classList.remove('flipped');
+      }
+      const ticket = document.getElementById('flashTicket');
+      if(ticket) ticket.remove();
+      renderFlashcard();
+      updateStats();
+    }
+    function setFlashActionButtonsVisibility(show){
+      const toolbar = document.getElementById('flashActionToolbar');
+      if(!toolbar) return;
+      toolbar.classList.toggle('hidden', !show);
+    }
+    function showFlashGoldenTicket(){
+      flashShowingTicket = true;
+      const flashcardEl = document.getElementById('flashcard');
+      flashcardEl.classList.add('hidden');
+      resetFlashcardToQuestionSide();
+      setFlashActionButtonsVisibility(false);
+      const selectedDeck = document.getElementById('flashDeck');
+      const deckLabel = selectedDeck.options[selectedDeck.selectedIndex].text;
+      const rehabCount = Object.keys(flashFoggyMap).filter(k => k.startsWith((selectedDeck.value === 'all' ? '' : selectedDeck.value + '||'))).length;
+      const section = document.getElementById('flashcards');
+      let ticket = document.getElementById('flashTicket');
+      if(!ticket){
+        ticket = document.createElement('div');
+        ticket.id = 'flashTicket';
+        ticket.className = 'golden-ticket';
+        section.appendChild(ticket);
+      }
+      ticket.innerHTML = `
+        <div class="ticket-tag">✦ Sacred Cycle Complete ✦</div>
+        <h3>${smartCapitalize(deckLabel)} complete.</h3>
+        <p>You have reached the end of this flashcard cycle. Seal the shape of the question, then begin again while the pathways are still warm.</p>
+        <div class="ticket-score">
+          <div class="ticket-pill"><strong>Cards This Round</strong>${flashSessionTotal}</div>
+          <div class="ticket-pill"><strong>Cards Sealed This Round</strong>${flashSessionSealed}</div>
+          <div class="ticket-pill"><strong>Foggy Marks Stored</strong>${rehabCount}</div>
+        </div>
+        <div class="toolbar"><button onclick="restartFlashcards()">Begin Again</button></div>
+      `;
+    }
+    function restartFlashcards(){
+      const ticket = document.getElementById('flashTicket');
+      if(ticket) ticket.remove();
+      resetFlashcardToQuestionSide();
+      setFlashActionButtonsVisibility(true);
+      shuffleCurrentFlashDeck();
+    }
+
+    function escapeHtml(value){
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function stripHtml(value){
+      return String(value ?? '').replace(/<[^>]*>/g, ' ');
+    }
+
+    function getFlashMemoryPack(card){
+      const text = `${card.front || ''} ${stripHtml(card.back || '')} ${stripHtml(card.hook || '')}`.toLowerCase();
+      const pack = {
+        differential: 'Identify the formula family first, then let the key symptom cluster choose the exact formula.',
+        trap: 'Do NOT memorize this as an isolated fact. Match the clue pattern to the mechanism.',
+        lantern: 'Compress the card into one trigger phrase before moving on.'
+      };
+
+      if(text.includes('harmonizing')){
+        pack.differential = 'Harmonizing formulas fix relationship problems: pivot, Liver/Spleen, ascent/descent, or summer damp pathways.';
+        pack.trap = 'Do NOT treat these as purely excess or purely deficient formulas unless the clue cluster clearly says so.';
+        pack.lantern = 'A mediator at the center table restores communication between systems.';
+      }
+      if(text.includes('shaoyang') || text.includes('half exterior') || text.includes('alternating fever')){
+        pack.differential = 'Shaoyang is its own pivot layer: not fully exterior, not fully interior.';
+        pack.trap = 'Do NOT call Shaoyang a simple Taiyang + Yangming combination.';
+        pack.lantern = 'A moonlit hinge stuck halfway between outside and inside.';
+      }
+      if(text.includes('xiao chai hu tang') || text.includes('chai hu') && text.includes('huang qin')){
+        pack.differential = 'Use Xiao Chai Hu Tang for the Shaoyang cluster: alternating fever/chills, bitter taste, nausea, wiry pulse.';
+        pack.trap = 'Do NOT chase nausea alone; the board clue is nausea plus the pivot signs.';
+        pack.lantern = 'Chai Hu opens the hinge while Huang Qin clears heat trapped behind it.';
+      }
+      if(text.includes('ban xia') && text.includes('sheng jiang') && !text.includes('xie xin')){
+        pack.differential = 'Ban Xia + Sheng Jiang redirect rebellious Stomach Qi downward.';
+        pack.trap = 'Do NOT treat vomiting as random; in this formula family it signals Stomach Qi rebellion.';
+        pack.lantern = 'A spiral of nausea turns downward and settles into the Middle Burner.';
+      }
+      if(text.includes('ren shen') || text.includes('da zao')){
+        pack.differential = 'Middle Qi support protects the Spleen/Stomach while the formula harmonizes Shaoyang.';
+        pack.trap = 'Do NOT forget the formula treats the pathogen without sacrificing the Middle Burner.';
+        pack.lantern = 'A small hearth keeps the center strong while the pivot is repaired.';
+      }
+      if(text.includes('chai hu jia long gu mu li tang') || text.includes('long gu') || text.includes('mu li')){
+        pack.differential = 'Think Xiao Chai Hu Tang pattern plus Shen disturbance, fright, palpitations, shock, or insomnia.';
+        pack.trap = 'Do NOT choose it for basic Shaoyang unless the Shen/fright layer appears.';
+        pack.lantern = 'Dragon bone and oyster shell anchor a startled spirit back into the body.';
+      }
+      if(text.includes('si ni san')){
+        pack.differential = 'Si Ni San = cold extremities from constrained Qi and Liver/Spleen disharmony.';
+        pack.trap = 'Do NOT confuse with Si Ni Tang; Si Ni San is Qi constraint, not Yang collapse.';
+        pack.lantern = 'A green Liver vine knots around the Earth center, blocking warmth from reaching the fingers.';
+      }
+      if(text.includes('si ni tang')){
+        pack.differential = 'Si Ni Tang = true Yang deficiency/collapse with severe cold, diarrhea, fatigue, weak pulse, or collapse.';
+        pack.trap = 'Do NOT choose Si Ni Tang for stress digestion or simple Qi stagnation cold limbs.';
+        pack.lantern = 'Fu Zi and Gan Jiang rush in like firekeepers rescuing a dying flame.';
+      }
+      if(text.includes('xiao yao san') && !text.includes('jia wei')){
+        pack.differential = 'Xiao Yao San = Liver constraint + Blood deficiency + Spleen deficiency.';
+        pack.trap = 'Do NOT jump to Jia Wei unless heat/irritability is emphasized.';
+        pack.lantern = 'The overwhelmed woman formula: move Liver, nourish Blood, strengthen Spleen.';
+      }
+      if(text.includes('jia wei xiao yao san') || text.includes('mu dan pi') || text.includes('zhi zi')){
+        pack.differential = 'Jia Wei Xiao Yao San = Xiao Yao San pattern plus constrained Heat, especially irritability or PMS heat.';
+        pack.trap = 'Do NOT pick plain Xiao Yao San when heat signs are the loud clue.';
+        pack.lantern = 'The free wanderer puts on a heat-clearing crown: Mu Dan Pi + Zhi Zi.';
+      }
+      if(text.includes('tong xie yao fang') || text.includes('painful diarrhea') || text.includes('relieved by bowel')){
+        pack.differential = 'Tong Xie Yao Fang = Liver overacting on Spleen with painful diarrhea relieved after bowel movement.';
+        pack.trap = 'Do NOT confuse with cold diarrhea or damp-heat diarrhea; the key is pain relieved after stool passes.';
+        pack.lantern = 'The Liver knot squeezes the Spleen until the bowel movement briefly opens the pressure valve.';
+      }
+      if(text.includes('ban xia xie xin tang') || text.includes('hot above') || text.includes('cold below') || text.includes('pi syndrome') || text.includes('glomus')){
+        pack.differential = 'Ban Xia Xie Xin Tang = hot above, cold below, clumping in the Middle Burner.';
+        pack.trap = 'Do NOT separate the symptoms; nausea/vomiting + diarrhea + focal fullness belong to one mixed pattern.';
+        pack.lantern = 'Hot upstairs, cold downstairs, traffic jam in the kitchen.';
+      }
+      if(text.includes('gan cao xie xin tang') || text.includes('hu huo')){
+        pack.differential = 'Gan Cao Xie Xin Tang = Xie Xin Tang family with more Zhi Gan Cao and Hu Huo/Shen-sleep-emotional disturbance.';
+        pack.trap = 'Do NOT choose it just because there is fullness; look for the extra calming/moderating need.';
+        pack.lantern = 'More honey-fried licorice soothes the chaotic center and unsettled spirit.';
+      }
+      if(text.includes('sheng jiang xie xin tang') || text.includes('sloshing') || text.includes('borborygmus')){
+        pack.differential = 'Sheng Jiang Xie Xin Tang = Ban Xia Xie Xin Tang pattern plus fluid metabolism dysfunction, sloshing, or borborygmus.';
+        pack.trap = 'Do NOT stop at hot/cold clumping; the deciding clue is noisy fluid accumulation.';
+        pack.lantern = 'Same middle traffic jam, but now the pipes are audibly sloshing.';
+      }
+      if(text.includes('xiang ru san') || text.includes('summer ma huang') || text.includes('no sweating')){
+        pack.differential = 'Xiang Ru San = summer-heat with exterior cold-damp and no sweating; release through the exterior.';
+        pack.trap = 'Do NOT choose Liu Yi San when the pores are closed and there is no sweat.';
+        pack.lantern = 'Summer Ma Huang opens the damp, closed gate of the skin.';
+      }
+      if(text.includes('liu yi san') || text.includes('six-to-one') || text.includes('hua shi')){
+        pack.differential = 'Liu Yi San = summer-heat with sweating; drain damp-heat through urination.';
+        pack.trap = 'Do NOT force sweating when sweat is already present; send the pathogen out through urine.';
+        pack.lantern = 'Hua Shi drains the wet summer swamp while Gan Cao protects the center.';
+      }
+      return pack;
+    }
+
+    function buildFlashHook(card){
+      const rawHook = String(card?.hook || '').trim();
+      const safeHook = rawHook ? normalizeRichText(rawHook) : '<strong>Golden Clue: </strong> Identify the formula family, then follow the strongest board clue.';
+      const pack = getFlashMemoryPack(card || {});
+      return `
+        <div class="flash-golden-clue">${safeHook}</div>
+        <div class="flash-memory-grid">
+          <div class="flash-memory-cell"><strong>Differential Trigger: </strong>${escapeHtml(pack.differential)}</div>
+          <div class="flash-memory-cell"><strong>Trap Warning: </strong>${escapeHtml(pack.trap)}</div>
+          <div class="flash-memory-cell"><strong>Memory Lantern: </strong>${escapeHtml(pack.lantern)}</div>
+          <div class="flash-memory-cell"><strong>Board Move: </strong>Say the clue cluster out loud, name the pattern, then name the formula.</div>
+        </div>
+      `;
+    }
+
+    function loadFlashcard(){
+      if(!flashDeckShuffled.length) flashDeckShuffled = shuffle(getFilteredFlashcards());
+      currentFlashCards = flashDeckShuffled;
+      if(flashIndex >= flashDeckShuffled.length){
+        showFlashGoldenTicket();
+        return;
+      }
+      const card = flashDeckShuffled[flashIndex];
+      const ticket = document.getElementById('flashTicket');
+      if(ticket) ticket.remove();
+      const flashcardEl = document.getElementById('flashcard');
+      flashcardEl.classList.remove('hidden');
+      flashcardEl.classList.remove('flipped');
+      setFlashActionButtonsVisibility(true);
+      document.getElementById('flashTag').textContent = smartCapitalize(card.tag);
+      document.getElementById('flashFront').textContent = ensureQuestionPunctuation(smartCapitalize(card.front));
+      document.getElementById('flashBack').innerHTML = smartCapitalize(normalizeDisplayText(card.back.replace(/<[^>]+>/g,'')));
+      document.getElementById('flashHook').innerHTML = smartCapitalizeHtml(buildFlashHook(card));
+      updateStats();
+      updateFlashcardFoggyMarker(card);
+    }
+    function flipCard(){
+      if(flashShowingTicket) return;
+      const el = document.getElementById('flashcard');
+      if(!el || el.classList.contains('hidden')) return;
+      el.classList.toggle('flipped');
+    }
+    function nextFlashcard(){
+      if(flashShowingTicket) return;
+      resetFlashcardToQuestionSide();
+      flashIndex++;
+      loadFlashcard();
+      resetFlashcardToQuestionSide();
+    }
+    function prevFlashcard(){
+      if(flashShowingTicket) return;
+      resetFlashcardToQuestionSide();
+      flashIndex = Math.max(0, flashIndex-1);
+      loadFlashcard();
+      resetFlashcardToQuestionSide();
+    }
+    function markFlashSealed(){
+      const card = currentFlashCards[flashIndex];
+      if(!card) return;
+      if(!flashState.sealedIds.includes(card.id)) flashState.sealedIds.push(card.id);
+      flashState.foggyIds = flashState.foggyIds.filter(id => id !== card.id);
+      flashSeen = flashState.sealedIds.length;
+      const activeDeck = document.getElementById('flashDeck')?.value || 'all';
+      const deckCards = getFlashDeckCards(activeDeck);
+      const sealedCount = deckCards.filter(item => flashState.sealedIds.includes(item.id)).length;
+      if(deckCards.length && sealedCount === deckCards.length && !masterySeen[`flash_${activeDeck}`]){
+        masterySeen[`flash_${activeDeck}`] = true;
+        showSacredCycleComplete('✦ Sacred Cycle Complete ✦', `${activeDeck === 'all' ? 'All flashcard decks' : card.tag} sealed.`);
+      }
+      saveStats();
+      const flashEl = document.getElementById('flashcard');
+      if(flashEl){ flashEl.classList.add('mastered-glow'); setTimeout(() => flashEl.classList.remove('mastered-glow'), 1250); }
+      nextFlashcard();
+    }
+    function markFlashFoggy(){
+      const card = currentFlashCards[flashIndex];
+      if(!card) return;
+      if(!flashState.foggyIds.includes(card.id)) flashState.foggyIds.push(card.id);
+      flashState.sealedIds = flashState.sealedIds.filter(id => id !== card.id);
+      flashSeen = flashState.sealedIds.length;
+      saveStats();
+      nextFlashcard();
+    }
+
+    let sortCases = [];
+    let currentSort = 0;
+    function reshuffleSortCases(){
+      sortCases = shuffle(sortCasesBase);
+      currentSort = 0;
+      newSortCase();
+    }
+    function newSortCase(){
+      if(!sortCases.length) sortCases = shuffle(sortCasesBase);
+      const c = sortCases[currentSort % sortCases.length];
+      document.getElementById('sortArea').innerHTML = `
+        <div class="question">${ensureQuestionPunctuation(smartCapitalize(c.stem))}</div>
+        <input id="sortGuess" class="prompt-input" type="text" placeholder="Name the answer..." />
+      `;
+      document.getElementById('sortReveal').classList.add('hidden');
+      currentSort++;
+    }
+    function revealSortAnswer(){
+      const idx = (currentSort-1 + sortCases.length) % sortCases.length;
+      const c = sortCases[idx];
+      const guess = document.getElementById('sortGuess') ? document.getElementById('sortGuess').value.trim() : '';
+      const box = document.getElementById('sortReveal');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>${smartCapitalize(c.answer)}</strong><br>${c.why}<br><br><span class="mini">Your guess: ${guess || '—'}</span>`;
+    }
+
+    let quizDeck = [];
+    let quizIndex = 0;
+    let quizRight = 0;
+    let answered = false;
+    function resetQuizView(){ document.getElementById('quizBox').classList.add('hidden'); }
+    function normalizeQuestionKey(q){
+      return String(q || '').trim().toLowerCase();
+    }
+    function addToQuizMissedDeck(item){
+      const sourceQuestion = item.sourceQuestion || quizLookup[item.id] || quizBank.find(q => q.q === item.q);
+      if(sourceQuestion){
+        addQuestionToMissed(sourceQuestion);
+      }
+    }
+    function incrementQuizMissedMastery(item){
+      const questionId = item.id || item.sourceQuestion?.id;
+      const mastered = registerMissedSuccess(questionId);
+      if(mastered && quizDeck.length){
+        quizDeck.splice(quizIndex,1);
+        if(quizIndex > 0) quizIndex--;
+      }
+      return mastered;
+    }
+    function getLetterForIndex(index){
+      return String.fromCharCode(65 + index);
+    }
+    function extractChoiceLetters(text){
+      return Array.from(new Set((String(text || '').toUpperCase().match(/\b[A-F]\b/g) || [])));
+    }
+    function buildExpandedAnswerText(answerText, options){
+      const cleanAnswer = normalizeDisplayText(answerText || '');
+      const opts = Array.isArray(options) ? options.map(o => normalizeDisplayText(o)) : [];
+      const upper = cleanAnswer.toUpperCase();
+      if(/ALL OF THE ABOVE/.test(upper)){
+        const usable = opts.filter(opt => !/ALL OF THE ABOVE|NONE OF THE ABOVE/.test(opt.toUpperCase()));
+        return usable.length ? `All of the above are correct: ${usable.join('; ')}.` : 'All of the above are correct.';
+      }
+      if(/NONE OF THE ABOVE/.test(upper)){
+        return 'None of the above are correct.';
+      }
+      const letters = extractChoiceLetters(cleanAnswer);
+      if(letters.length >= 2){
+        const expanded = letters.map(letter => {
+          const idx = letter.charCodeAt(0) - 65;
+          return opts[idx] || `Choice ${letter}`;
+        });
+        const label = letters.length === 2 ? `${letters[0]} & ${letters[1]}` : letters.join(', ');
+        return `Both ${label} are correct: ${expanded.join(' AND ')}.`;
+      }
+      return `${cleanAnswer}.`;
+    }
+    function buildGoldenRule(item){
+      const answerText = item?.options?.[item.answer] ?? item?.a ?? '';
+      const q = `${item?.q || ''} ${item?.exp || item?.why || ''} ${answerText}`.toLowerCase();
+      let clue = '';
+      if(q.includes('alternating fever') || q.includes('shaoyang') || q.includes('bitter taste')) clue = 'Golden Clue: Alternating fever/chills + bitter taste + nausea + wiry pulse points to Xiao Chai Hu Tang and the Shaoyang pivot.';
+      else if(q.includes('fright') || q.includes('palpitation') || q.includes('heart shock') || q.includes('long gu') || q.includes('mu li')) clue = 'Golden Clue: Shaoyang plus fright, shock, palpitations, anxiety, or insomnia points to Chai Hu Jia Long Gu Mu Li Tang.';
+      else if(q.includes('si ni san') || q.includes('qi constraint') || q.includes('ibs') || q.includes('stress digestion')) clue = 'Golden Clue: Si Ni San is cold limbs from Qi constraint, not Yang collapse.';
+      else if(q.includes('si ni tang') || q.includes('yang collapse') || q.includes('devastated yang') || q.includes('fu zi')) clue = 'Golden Clue: Si Ni Tang is true Yang collapse: severe cold, icy limbs, diarrhea, fatigue, weak pulse, collapse.';
+      else if(q.includes('xiao yao') && (q.includes('zhi zi') || q.includes('mu dan pi') || q.includes('irritability') || q.includes('heat'))) clue = 'Golden Clue: Xiao Yao San plus heat/irritability becomes Jia Wei Xiao Yao San.';
+      else if(q.includes('xiao yao')) clue = 'Golden Clue: Xiao Yao San moves Liver Qi, nourishes Blood, and strengthens Spleen.';
+      else if(q.includes('tong xie') || q.includes('painful diarrhea') || q.includes('relieved by bowel movement')) clue = 'Golden Clue: Painful diarrhea relieved by bowel movement points to Tong Xie Yao Fang.';
+      else if(q.includes('sheng jiang xie xin') || q.includes('sloshing') || q.includes('borborygmus')) clue = 'Golden Clue: Xie Xin Tang pattern plus sloshing/fluid sounds points to Sheng Jiang Xie Xin Tang.';
+      else if(q.includes('gan cao xie xin') || q.includes('hu huo') || q.includes('sleep disturbance')) clue = 'Golden Clue: More Zhi Gan Cao with Hu Huo/emotional/sleep disturbance points to Gan Cao Xie Xin Tang.';
+      else if(q.includes('ban xia xie xin') || q.includes('hot above') || q.includes('cold below') || q.includes('pi syndrome')) clue = 'Golden Clue: Hot above + cold below + focal epigastric fullness points to Ban Xia Xie Xin Tang.';
+      else if(q.includes('xiang ru') || q.includes('no sweating') || q.includes('summer ma huang')) clue = 'Golden Clue: Summer exterior cold-damp with no sweating points to Xiang Ru San.';
+      else if(q.includes('liu yi') || q.includes('hua shi') || q.includes('urination')) clue = 'Golden Clue: Summer-heat with sweating and damp drained through urination points to Liu Yi San.';
+      else clue = 'Golden Clue: Identify the formula family first, then choose the one clue that separates it from the closest distractor.';
+      return clue;
+    }
+    function buildDistractorBreakdown(item){
+      return '';
+    }
+    function cleanQuizExplanationBase(text){
+      let base = normalizeDisplayText(text || '');
+      base = base.replace(/^Correct[.!]?\s*(Here(?:’|')s why:?)?\s*/i, '');
+      base = base.replace(/^Not quite[.!]?\s*(Here(?:’|')s why:?)?\s*/i, '');
+      base = base.replace(/^Here(?:’|')s why:?\s*/i, '');
+      base = base.replace(/^Why: ?\s*/i, '');
+      return base.trim();
+    }
+    const correctQuizOpeners = [
+      'Sealed! Here\'s why: ',
+      'Beautiful work! Here\'s why: ',
+      'Strong recall. Here\'s why: ',
+      'Pattern recognized. Here\'s why: ',
+      'Clinical thinking activated. Here\'s why: ',
+      'Lantern Lit! Here\'s why: ',
+      'Wisdom Retained. Here\'s why: ',
+      'Harmonized! Here\'s why: ',
+      'Pathway Illuminated. Here\'s why: '
+    ];
+
+    const incorrectQuizOpeners = [
+      'Not quite. Here\'s why: ',
+      'Almost there. Here\'s why: ',
+      'Mist Covers the Gate. Here\'s why: ',
+      'Close. Here\'s why: ',
+      'Still Foggy. Here\'s why: ',
+      'Confusion detected. Here\'s why: ',
+      'Lantern Flickering. Here\'s why: ',
+      'Pathway Unclear. Here\'s why: '
+    ];
+
+    function getRandomCorrectQuizOpener(){
+      return correctQuizOpeners[Math.floor(Math.random() * correctQuizOpeners.length)];
+    }
+
+    function getRandomIncorrectQuizOpener(){
+      return incorrectQuizOpeners[Math.floor(Math.random() * incorrectQuizOpeners.length)];
+    }
+
+    function buildQuizExplanation(item, wasCorrect){
+      const base = cleanQuizExplanationBase(item.exp || item.why || '');
+      const goldenRule = buildGoldenRule(item);
+      const opener = wasCorrect ? getRandomCorrectQuizOpener() : getRandomIncorrectQuizOpener();
+      return `<strong>${opener}</strong>${base}<br><br><em>${goldenRule}</em>`;
+    }
+    function startQuiz(){
+      const deck = document.getElementById('quizDeck').value;
+      if(deck === 'mixed'){
+        quizDeck = shuffle(quizBank).slice(0, Math.min(25, quizBank.length)).map(prepareQuizItem);
+      } else if(deck === 'missedOnly'){
+        const usable = quizMissedDeck.length ? quizMissedDeck : normalizeMissedDeck(missedQuestionBank);
+        quizDeck = shuffle(usable.map(m => ({
+          id:m.id,
+          deck:m.deck || 'missed',
+          q:m.q,
+          options:[...m.options],
+          answer:m.options.indexOf(m.a),
+          exp:m.why,
+          source:'missedOnly',
+          sourceQuestion: quizLookup[m.id] || m
+        }))).slice(0, Math.min(20, usable.length)).map(prepareQuizItem);
+      } else {
+        const filtered = quizBank.filter(q=>q.deck===deck);
+        quizDeck = shuffle(filtered).slice(0, Math.min(40, filtered.length)).map(prepareQuizItem);
+      }
+      quizIndex = 0;
+      quizRight = 0;
+      answered = false;
+      quizShowingTicket = false;
+      const ticket = document.getElementById('quizTicket');
+      if(ticket) ticket.remove();
+      document.getElementById('quizBox').classList.remove('hidden');
+      renderQuizQ();
+      activatePanel('quiz');
+    }
+    function normalizeDisplayText(text){
+      if(text == null) return text;
+      let str = String(text);
+      str = str.replace(new RegExp('&' + 'nbsp;|\\u00a0', 'g'), ' ');
+      str = str.replace(/\s*:\s*/g, ': ');
+      str = str.replace(/;(?=\S)/g, '; ');
+      str = str.replace(/'|'|&#39;/g, "'");
+      str = str.replace(/&amp;amp;/g, '&');
+      str = str.replace(/&quot;/g, '"');
+      str = str.replace(/&amp;/g, '&');
+      str = str.replace(/\b([A-Z]{2,3}\d+)'s\b/g, '$1');
+      str = str.replace(/([a-z])([A-Z]{2,3}\d+)/g, '$1 $2');
+      str = str.replace(/\bBoth\s+([A-F])\s*&\s*([A-F])\b/gi, 'Both $1 & $2');
+      str = str.replace(/\bOnly\s+([A-F])\s*&\s*([A-F])\b/gi, 'Only $1 & $2');
+      str = str.replace(/\b([A-F])\s*&\s*([A-F])\b/g, '$1 & $2');
+      str = str.replace(/\s*&\s*/g, ' & ');
+      str = str.replace(/\s*\/\s*/g, ' | ');
+      str = str.replace(/\s+\|\s+/g, ' | ');
+      str = str.replace(/\b(Golden Clue|Clue|Differential Trigger|Trap Warning|Memory Lantern|Board Move|Answer|Why|Here(?:’|')s why):(?=\S)/g, '$1: ');
+      str = str.replace(/\.(?=\S)/g, '. ');
+      str = str.replace(/\?(?=\S)/g, '? ');
+      str = str.replace(/!(?=\S)/g, '! ');
+      str = str.replace(/:([A-Za-z])/g, ': $1');
+      str = str.replace(/\s+/g, ' ').trim();
+      str = str.replace(/\bchi zer\s*LU5\b/gi, 'Chi Ze LU5');
+      str = str.replace(/\btonify\b/gi, 'tonify');
+      str = str.replace(/\bpoinr\b/gi, 'point');
+      return str;
+    }
+
+    function normalizeRichText(text){
+      if(text == null) return text;
+      let str = String(text);
+      str = str.replace(new RegExp('&' + 'nbsp;|\\u00a0', 'g'), ' ');
+      str = str.replace(/\s*:\s*/g, ': ');
+      str = str.replace(/;(?=\S)/g, '; ');
+      str = str.replace(/'|'|&#39;/g, "'");
+      str = str.replace(/&amp;amp;/g, '&amp;');
+      str = str.replace(/&quot;/g, '&quot;');
+      str = str.replace(/&amp;/g, '&');
+      str = str.replace(/\b([A-Z]{2,3}\d+)'s\b/g, '$1');
+      str = str.replace(/>([^<]+)</g, function(match, content){
+        let c = content;
+        c = c.replace(new RegExp('&' + 'nbsp;|\\u00a0', 'g'), ' ');
+        c = c.replace(/\s*:\s*/g, ': ');
+        c = c.replace(/;(?=\S)/g, '; ');
+        c = c.replace(/([a-z])([A-Z]{2,3}\d+)/g, '$1 $2');
+        c = c.replace(/\bBoth\s+([A-F])\s*&\s*([A-F])\b/gi, 'Both $1 & $2');
+        c = c.replace(/\bOnly\s+([A-F])\s*&\s*([A-F])\b/gi, 'Only $1 & $2');
+        c = c.replace(/\b([A-F])\s*&\s*([A-F])\b/g, '$1 & $2');
+        c = c.replace(/\s*&\s*/g, ' & ');
+        c = c.replace(/\s*\/\s*/g, ' | ');
+        c = c.replace(/\s+\|\s+/g, ' | ');
+        c = c.replace(/\b(Golden Clue|Clue|Differential Trigger|Trap Warning|Memory Lantern|Board Move|Answer|Why|Here(?:’|')s why):(?=\S)/g, '$1: ');
+        c = c.replace(/\.(?=\S)/g, '. ');
+        c = c.replace(/\?(?=\S)/g, '? ');
+        c = c.replace(/!(?=\S)/g, '! ');
+        c = c.replace(/:([A-Za-z])/g, ': $1');
+        c = c.replace(/\s+/g, ' ').trim();
+        c = c.replace(/\bchi zer\s*LU5\b/gi, 'Chi Ze LU5');
+        c = c.replace(/\btonify\b/gi, 'tonify');
+        c = c.replace(/\bpoinr\b/gi, 'point');
+        return '>' + c + '<';
+      });
+      return str;
+    }
+
+    function smartCapitalizeHtml(text){
+      if(!text) return text;
+      return String(text).replace(/>([^<]+)</g, function(match, content){
+        return '>' + smartCapitalize(content) + '<';
+      });
+    }
+
+    function sentenceCapitalize(text){
+      return String(text || '').replace(/(^|[.!?]\s+)([a-z])/g, (m,p1,p2) => p1 + p2.toUpperCase());
+    }
+
+    function smartCapitalize(text){
+      if(!text) return text;
+      let str = normalizeDisplayText(text);
+      str = sentenceCapitalize(str);
+      str = str.charAt(0).toUpperCase() + str.slice(1);
+      const replacements = [
+        ['large intestine','Large Intestine'],['small intestine','Small Intestine'],['stomach','Stomach'],['spleen','Spleen'],['lung','Lung'],['heart','Heart'],['kidney','Kidney'],['liver','Liver'],['gall bladder','Gall Bladder'],['gallbladder','Gallbladder'],['pericardium','Pericardium'],['san jiao','San Jiao'],['triple burner','Triple Burner'],['yang ming','Yang Ming'],['tai yin','Tai Yin'],['shao yin','Shao Yin'],['jue yin','Jue Yin'],['tai yang','Tai Yang'],['shao yang','Shao Yang'],['ren mai','Ren Mai'],['du mai','Du Mai'],['yin wei','Yin Wei'],['yang wei','Yang Wei'],['yin qiao','Yin Qiao'],['yang qiao','Yang Qiao'],['chong mai','Chong Mai'],['dai mai','Dai Mai'],['jing-well','Jing-Well'],['ying-spring','Ying-Spring'],['shu-stream','Shu-Stream'],['jing-river','Jing-River'],['he-sea','He-Sea'],['xi-cleft','Xi-Cleft'],['yuan-source','Yuan-Source'],['luo-connecting','Luo-Connecting'],['divergent','Divergent'],['sinew','Sinew'],['primary','Primary'],['front-mu','Front-Mu'],['back-shu','Back-Shu'],['hui-meeting','Hui-Meeting'],['window of heaven','Window of Heaven'],['ghost point','Ghost Point'],['heavenly star point','Heavenly Star Point'],['sun si miao','Sun Si Miao'],['ma da yang','Ma Dan Yang'],['lie que','Lie Que'],['tai yuan','Tai Yuan'],['chi ze','Chi Ze'],['jing qu','Jing Qu'],['shao shang','Shao Shang'],['zhong fu','Zhong Fu'],['yun men','Yun Men'],['tian fu','Tian Fu'],['xia bai','Xia Bai'],['kong zui','Kong Zui'],['he gu','He Gu'],['qu chi','Qu Chi'],['yang xi','Yang Xi'],['pian li','Pian Li'],['ying xiang','Ying Xiang'],['wen liu','Wen Liu'],['er jian','Er Jian'],['san jian','San Jian'],['zu san li','Zu San Li'],['feng long','Feng Long'],['nei ting','Nei Ting'],['tian shu','Tian Shu'],['shang ju xu','Shang Ju Xu'],['xia ju xu','Xia Ju Xu'],['yin ling quan','Yin Ling Quan'],['san yin jiao','San Yin Jiao'],['xue hai','Xue Hai'],['yin bai','Yin Bai'],['gong sun','Gong Sun'],['di ji','Di Ji'],['shen men','Shen Men'],['shao fu','Shao Fu'],['shao chong','Shao Chong'],['yin xi','Yin Xi'],['tong li','Tong Li'],['ling dao','Ling Dao'],['qing ling','Qing Ling'],['ji quan','Ji Quan'],['shao hai','Shao Hai']
+      ];
+      for (const [raw, proper] of replacements){
+        const escaped = raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        str = str.replace(new RegExp('\\b' + escaped + '\\b', 'gi'), proper);
+      }
+      str = str.replace(/\bLu(?=\d)/gi, 'LU')
+               .replace(/\bLi(?=\d)/gi, 'LI')
+               .replace(/\bSt(?=\d)/gi, 'ST')
+               .replace(/\bSp(?=\d)/gi, 'SP')
+               .replace(/\bHt(?=\d)/gi, 'HT')
+               .replace(/\bUb(?=\d)/gi, 'UB')
+               .replace(/\bSj(?=\d)/gi, 'SJ')
+               .replace(/\bPc(?=\d)/gi, 'PC')
+               .replace(/\bDu(?=\d)/gi, 'DU')
+               .replace(/\bRen(?=\d)/gi, 'Ren')
+               .replace(/\bGb(?=\d)/gi, 'GB')
+               .replace(/\bLv(?=\d)/gi, 'LV')
+               .replace(/\bKi(?=\d)/gi, 'KI')
+               .replace(/\bBl(?=\d)/gi, 'UB');
+      str = str.replace(/\bqi\b/g, 'Qi');
+      return str;
+    }
+    function ensureQuestionPunctuation(text){
+      const str = String(text || '').trim();
+      if(!str) return str;
+      return /[?!.]$/.test(str) ? str : `${str}?`;
+    }
+    function prepareQuizItem(item){
+      const cloned = JSON.parse(JSON.stringify(item));
+      cloned.sourceQuestion = item.sourceQuestion || quizLookup[item.id] || item;
+      return cloned;
+    }
+    function showQuizGoldenTicket(){
+      quizShowingTicket = true;
+      const selectedDeck = document.getElementById('quizDeck');
+      const deckLabel = selectedDeck.options[selectedDeck.selectedIndex].text;
+      const total = quizDeck.length;
+      const percent = total ? Math.round((quizRight / total) * 100) : 0;
+      document.getElementById('quizBox').classList.add('hidden');
+      const section = document.getElementById('quiz');
+      let ticket = document.getElementById('quizTicket');
+      if(!ticket){
+        ticket = document.createElement('div');
+        ticket.id = 'quizTicket';
+        ticket.className = 'golden-ticket';
+        section.appendChild(ticket);
+      }
+      ticket.innerHTML = `
+        <div class="ticket-tag">✦ Sacred Cycle Complete ✦</div>
+        <h3>${smartCapitalize(deckLabel)} complete.</h3>
+        <p>Your score is sealed. Read the misses like pattern clues, not failures, then begin again with cleaner recognition.</p>
+        <div class="ticket-score">
+          <div class="ticket-pill"><strong>Score</strong>${quizRight} | ${total}</div>
+          <div class="ticket-pill"><strong>Accuracy</strong>${percent}%</div>
+          <div class="ticket-pill"><strong>Missed Deck Waiting</strong>${quizMissedDeck.length}</div>
+        </div>
+        <div class="toolbar"><button onclick="restartQuiz()">Begin Again</button></div>
+      `;
+    }
+    function restartQuiz(){
+      const ticket = document.getElementById('quizTicket');
+      if(ticket) ticket.remove();
+      startQuiz();
+    }
+
+    function renderQuizQ(){
+      const item = quizDeck[quizIndex];
+      document.getElementById('quizNum').textContent = `${quizIndex+1}/${quizDeck.length}`;
+      document.getElementById('quizScoreText').textContent = `${quizRight} correct`;
+      document.getElementById('quizMeter').style.width = `${(quizIndex/quizDeck.length)*100}%`;
+      document.getElementById('quizQuestion').textContent = ensureQuestionPunctuation(smartCapitalize(item.q));
+      const answers = document.getElementById('quizAnswers');
+      answers.innerHTML = '';
+      const quizExplainEl = document.getElementById('quizExplain');
+      quizExplainEl.classList.add('hidden');
+      quizExplainEl.classList.remove('sparkle-reveal');
+      answered = false;
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer';
+        btn.textContent = smartCapitalize(normalizeDisplayText(opt));
+        btn.onclick = () => answerQuiz(idx, btn);
+        answers.appendChild(btn);
+      });
+    }
+    function answerQuiz(choice, btn){
+      if(answered) return;
+      answered = true;
+      const item = quizDeck[quizIndex];
+      const all = [...document.querySelectorAll('#quizAnswers .answer')];
+      all.forEach((choiceBtn, idx) => {
+        if(idx !== item.answer){
+          choiceBtn.classList.add('dimmed');
+        }
+      });
+      const correctEl = all[item.answer];
+      correctEl.classList.remove('correct');
+      void correctEl.offsetWidth;
+      correctEl.classList.add('correct');
+      correctEl.querySelector('.sparkle-cluster')?.remove();
+      const sparkleCluster = document.createElement('span');
+      sparkleCluster.className = 'sparkle-cluster';
+      sparkleCluster.setAttribute('aria-hidden', 'true');
+      sparkleCluster.innerHTML = '<span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>';
+      correctEl.appendChild(sparkleCluster);
+      if(choice !== item.answer){
+        btn.classList.add('incorrect');
+        if(item.source !== 'missedOnly') addToQuizMissedDeck(item);
+      } else {
+        quizRight++;
+        if(item.source === 'missedOnly') incrementQuizMissedMastery(item);
+      }
+      quizStats.total++;
+      if(choice === item.answer) quizStats.right++;
+      saveStats();
+      const explain = document.getElementById('quizExplain');
+      explain.classList.remove('hidden');
+      explain.classList.remove('sparkle-reveal');
+      void explain.offsetWidth;
+      explain.classList.add('sparkle-reveal');
+      const cleanExplanationHtml = smartCapitalizeHtml(normalizeRichText(buildQuizExplanation(item, choice === item.answer)))
+        .replace(/Here(?:’|')s why:\s*/g, "Here's why: ")
+        .replace(/(Golden Clue|Clue|Differential Trigger|Trap Warning|Memory Lantern|Board Move|Answer|Why):\s*/g, '$1: ');
+      explain.innerHTML = `<div class="sparkle-reveal-content">${cleanExplanationHtml}</div>`;
+      document.getElementById('quizScoreText').textContent = `${quizRight} correct`;
+    }
+    function nextQuizQuestion(){
+      if(!quizDeck.length) return;
+      if(quizIndex < quizDeck.length - 1){
+        quizIndex++;
+        renderQuizQ();
+      } else {
+        document.getElementById('quizMeter').style.width = '100%';
+        showQuizGoldenTicket();
+      }
+    }
+
+    function shuffleMissedPanels(){
+      missedState = shuffle(missedState);
+      saveStats();
+      renderMissed();
+    }
+    function renderMissed(){
+      const box = document.getElementById('missedList');
+      box.innerHTML = '';
+      if(!missedState.length){
+        box.innerHTML = '<div class="memory-box"><strong>Sealed.</strong> You cleared everything from missed rehab.</div>';
+        return;
+      }
+      missedState.forEach((m, idx) => {
+        const el = document.createElement('div');
+        el.className = 'card soft missed-item';
+        el.style.marginTop = '12px';
+        const masteryCount = Number(m.masteryCount || 0);
+        el.innerHTML = `
+          ${m.shaky ? '<div class="star-mark left">✧</div><div class="star-mark">✧</div>' : ''}
+          <h3>Missed Spot ${idx+1}</h3>
+          <div class="memory-box"><strong>Mastery:</strong> ${masteryCount} | 3</div>
+          <div class="question">${ensureQuestionPunctuation(smartCapitalize(m.q))}</div>
+          <div class="toolbar">
+            <button onclick="toggleMissedReveal(${idx})">Reveal</button>
+            <button onclick="markRehabKnown(${idx})">I know it now</button>
+            <button onclick="markRehabShaky(${idx})">Still shaky</button>
+          </div>
+          <div id="missedReveal${idx}" class="memory-box hidden"><strong>Answer: </strong> ${smartCapitalize(buildExpandedAnswerText(m.a, m.options))}<br><br><em>${smartCapitalize(buildGoldenRule(m))}</em></div>
+        `;
+        box.appendChild(el);
+      });
+    }
+    function toggleMissedReveal(idx){
+      const el = document.getElementById(`missedReveal${idx}`);
+      el.classList.toggle('hidden');
+    }
+    function markRehabKnown(idx){
+      rehabStats.total++;
+      rehabStats.right++;
+      const entry = missedState[idx];
+      if(entry){
+        registerMissedSuccess(entry.id);
+      } else {
+        saveStats();
+      }
+      renderMissed();
+    }
+    function markRehabShaky(idx){
+      rehabStats.total++;
+      if(missedState[idx]){
+        missedState[idx].shaky = true;
+        registerMissedFailure(missedState[idx].id);
+      } else {
+        saveStats();
+      }
+      renderMissed();
+    }
+
+    const flashcardInteractive = document.getElementById('flashcard');
+    if(flashcardInteractive){
+      flashcardInteractive.addEventListener('click', function(e){
+        if(e.target.closest('button') || e.target.closest('.toolbar')) return;
+        flipCard();
+      });
+      flashcardInteractive.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          flipCard();
+        }
+      });
+    }
+
+    updateStats();
+    shuffleCurrentFlashDeck();
+    reshuffleSortCases();
+    renderMissed();
+    const teacherLogicSelect = document.getElementById('teacherLogicSelect');
+    if(teacherLogicSelect) teacherLogicSelect.value = 'most_important';
+    const memoryLanternSelect = document.getElementById('memoryLanternSelect');
+    if(memoryLanternSelect) memoryLanternSelect.value = 'most_important';
+    const pearlsSelect = document.getElementById('teacherLogicSelect');
+    const lanternSelect = document.getElementById('memoryLanternSelect');
+    if(pearlsSelect) pearlsSelect.value = 'most_important';
+    if(lanternSelect) lanternSelect.value = 'most_important';
+    enforceDefaultStudyPanels();
+    selectMode('flashcards');
+  </script>
+</body>
+</html>
